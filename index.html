@@ -796,8 +796,7 @@
       lines.push(`統計：奶量 ${milkMl} ml｜尿布 ${diaperCnt} 次｜共 ${data.logs.length} 筆`);
       if (data.logs.length) { lines.push('— 作息紀錄 —'); data.logs.slice().reverse().forEach(l => lines.push(`${l.time} ${l.icon} ${l.text}`)); }
       if (data.highlight && data.highlight.trim()) lines.push(`備註：${data.highlight.trim()}`);
-      const text = lines.join('
-');
+      const text = lines.join('\n');
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => showToast('已複製日報，可貼到 LINE'));
       else { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('已複製日報'); }
     }

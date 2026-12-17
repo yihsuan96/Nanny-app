@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="保母協作本" />
+  <title>到府保母協作與帳務管理</title>
+  <style>
+    :root {
+      --bg: #f4f4f5;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #71717a;
+      --border: #e4e4e7;
+      --accent: #3f3f46;
+      --accent-soft: #f4f4f5;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 600;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .list-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .list-item .label {
+      color: var(--muted);
+    }
+
+    .list-item .value {
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 13px;
+      background: var(--bg);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .rule-item {
+      display: flex;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .rule-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .rule-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Form styles */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    button.btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    button.btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .log-entry {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      background: #fafafa;
+      font-size: 13px;
+    }
+
+    .log-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .log-meta {
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    /* Bottom Navigation */
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 env(safe-area-inset-bottom, 10px);
+      z-index: 20;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    nav button.active {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .nav-icon {
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>到府保母協作本</h1>
+    <p>合約條款・薪資結構・每日聯絡簿</p>
+  </header>
+
+  <main class="container">
+    <!-- Tab 1: 合約與薪資總覽 -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="card">
+        <div class="card-title">
+          <span>薪資與補助結構</span>
+          <span class="badge">含三節年終</span>
+        </div>
+        <div class="grid-2" style="margin-bottom: 12px;">
+          <div class="stat-box">
+            <div class="stat-label">每月總費用</div>
+            <div class="stat-value">$60,000</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">已預付訂金</div>
+            <div class="stat-value">$15,000</div>
+          </div>
+        </div>
+        <div class="list-item">
+          <span class="label">政府補助申報金額（月薪）</span>
+          <span class="value">$45,000 / 月</span>
+        </div>
+        <div class="list-item">
+          <span class="label">其餘名目（三節與年終）</span>
+          <span class="value">$15,000 / 月</span>
+        </div>
+        <div class="list-item">
+          <span class="label">首月尾款參考（扣預付）</span>
+          <span class="value">$45,000</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>服務項目包含</span>
+          <span class="badge">到府照顧</span>
+        </div>
+        <div class="tags">
+          <span class="tag">餐費</span>
+          <span class="tag">洗小寶衣服</span>
+          <span class="tag">未來副食品</span>
+          <span class="tag">幫小寶洗澡</span>
+          <span class="tag">每日聯絡簿</span>
+          <span class="tag">大月齡活動安排</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>雙方約定守則</span>
+          <span class="badge">5 項共識</span>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">1</div>
+          <div>到府後會更換衣服</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">2</div>
+          <div>家中可安裝監視器</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">3</div>
+          <div>不會給小孩看 3C 產品</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">4</div>
+          <div>特休制度：滿半年 3 天、滿一年 7 天</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">5</div>
+          <div>具備良民證；除泌乳師與月嫂外之相關證照皆有</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: 每日聯絡簿 -->
+    <section id="tab-log" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>新增寶寶聯絡簿</span>
+          <span class="badge">自動存檔</span>
+        </div>
+        <form id="logForm">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="logDate">日期</label>
+              <input type="date" id="logDate" required />
+            </div>
+            <div class="form-group">
+              <label for="logTemp">體溫 (°C)</label>
+              <input type="number" step="0.1" id="logTemp" placeholder="例：36.5" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="logMeal">喝奶 / 副食品狀況</label>
+            <input type="text" id="logMeal" placeholder="例：09:00 150ml、12:30 十倍粥 50ml" />
+          </div>
+          <div class="form-group">
+            <label for="logSleep">睡眠與排泄</label>
+            <input type="text" id="logSleep" placeholder="例：小睡 1.5h，尿布 5 次、大便 1 次" />
+          </div>
+          <div class="form-group">
+            <label for="logBath">洗澡 / 洗衣 / 活動備註</label>
+            <textarea id="logBath" placeholder="例：已完成洗澡、小寶衣物已清洗；下午玩黑白卡 15 分鐘"></textarea>
+          </div>
+          <button type="submit" class="btn">儲存今日紀錄</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>歷史紀錄</span>
+          <span id="logCount" class="badge">0 筆</span>
+        </div>
+        <div id="logList">
+          <p style="font-size: 13px; color: var(--muted);">目前尚無紀錄，新增後將顯示於此。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: 特休與帳務 -->
+    <section id="tab-leave" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>特休假額度管理</span>
+          <span class="badge">半年3天 / 一年7天</span>
+        </div>
+        <div class="form-group">
+          <label for="leaveTier">目前適用年資</label>
+          <select id="leaveTier">
+            <option value="3">滿半年（3 天特休）</option>
+            <option value="7">滿一年（7 天特休）</option>
+          </select>
+        </div>
+        <div class="grid-2" style="margin-bottom: 12px;">
+          <div class="stat-box">
+            <div class="stat-label">已休天數</div>
+            <div class="stat-value" id="usedLeaveDays">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">剩餘天數</div>
+            <div class="stat-value" id="remainLeaveDays">3</div>
+          </div>
+        </div>
+        <form id="leaveForm">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="leaveDate">請假日期</label>
+              <input type="date" id="leaveDate" required />
+            </div>
+            <div class="form-group">
+              <label for="leaveDays">天數</label>
+              <input type="number" step="0.5" min="0.5" id="leaveDays" value="1" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="leaveNote">備註</label>
+            <input type="text" id="leaveNote" placeholder="例：特休" />
+          </div>
+          <button type="submit" class="btn">登記請假</button>
+        </form>
+        <div id="leaveList" style="margin-top: 12px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="active" data-tab="tab-overview">
+      <span class="nav-icon">📋</span>
+      <span>總覽</span>
+    </button>
+    <button data-tab="tab-log">
+      <span class="nav-icon">📝</span>
+      <span>聯絡簿</span>
+    </button>
+    <button data-tab="tab-leave">
+      <span class="nav-icon">🗓️</span>
+      <span>特休假</span>
+    </button>
+  </nav>
+
+  <script>
+    // Tab switching
+    const navButtons = document.querySelectorAll('nav button');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        navButtons.forEach(b => b.classList.remove('active'));
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Set default date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('logDate').value = today;
+    document.getElementById('leaveDate').value = today;
+
+    // Daily Log Storage
+    let logs = JSON.parse(localStorage.getItem('nanny_logs') || '[]');
+    function renderLogs() {
+      const list = document.getElementById('logList');
+      document.getElementById('logCount').textContent = `${logs.length} 筆`;
+      if (logs.length === 0) {
+        list.innerHTML = '<p style="font-size: 13px; color: var(--muted);">目前尚無紀錄，新增後將顯示於此。</p>';
+        return;
+      }
+      list.innerHTML = logs.map((item, idx) => `
+        <div class="log-entry">
+          <div class="log-header">
+            <span>${item.date} ${item.temp ? `・${item.temp}°C` : ''}</span>
+            <button class="btn-outline" onclick="deleteLog(${idx})">刪除</button>
+          </div>
+          ${item.meal ? `<div class="log-meta"><strong>飲食：</strong>${item.meal}</div>` : ''}
+          ${item.sleep ? `<div class="log-meta"><strong>作息：</strong>${item.sleep}</div>` : ''}
+          ${item.bath ? `<div class="log-meta"><strong>備註：</strong>${item.bath}</div>` : ''}
+        </div>
+      `).join('');
+    }
+    window.deleteLog = function(idx) {
+      logs.splice(idx, 1);
+      localStorage.setItem('nanny_logs', JSON.stringify(logs));
+      renderLogs();
+    };
+    document.getElementById('logForm').addEventListener('submit', e => {
+      e.preventDefault();
+      logs.unshift({
+        date: document.getElementById('logDate').value,
+        temp: document.getElementById('logTemp').value,
+        meal: document.getElementById('logMeal').value,
+        sleep: document.getElementById('logSleep').value,
+        bath: document.getElementById('logBath').value
+      });
+      localStorage.setItem('nanny_logs', JSON.stringify(logs));
+      e.target.reset();
+      document.getElementById('logDate').value = today;
+      renderLogs();
+    });
+
+    // Leave Storage
+    let leaves = JSON.parse(localStorage.getItem('nanny_leaves') || '[]');
+    const leaveTier = document.getElementById('leaveTier');
+    leaveTier.value = localStorage.getItem('nanny_leave_tier') || '3';
+
+    function renderLeaves() {
+      const totalAllowed = parseFloat(leaveTier.value);
+      const used = leaves.reduce((sum, l) => sum + parseFloat(l.days), 0);
+      document.getElementById('usedLeaveDays').textContent = used;
+      document.getElementById('remainLeaveDays').textContent = Math.max(0, totalAllowed - used);
+
+      const list = document.getElementById('leaveList');
+      list.innerHTML = leaves.map((item, idx) => `
+        <div class="list-item">
+          <div>
+            <strong>${item.date}</strong>（${item.days} 天）
+            <div style="font-size:12px;color:var(--muted);">${item.note || '特休'}</div>
+          </div>
+          <button class="btn-outline" onclick="deleteLeave(${idx})">移除</button>
+        </div>
+      `).join('');
+    }
+    window.deleteLeave = function(idx) {
+      leaves.splice(idx, 1);
+      localStorage.setItem('nanny_leaves', JSON.stringify(leaves));
+      renderLeaves();
+    };
+    leaveTier.addEventListener('change', () => {
+      localStorage.setItem('nanny_leave_tier', leaveTier.value);
+      renderLeaves();
+    });
+    document.getElementById('leaveForm').addEventListener('submit', e => {
+      e.preventDefault();
+      leaves.unshift({
+        date: document.getElementById('leaveDate').value,
+        days: document.getElementById('leaveDays').value,
+        note: document.getElementById('leaveNote').value
+      });
+      localStorage.setItem('nanny_leaves', JSON.stringify(leaves));
+      e.target.reset();
+      document.getElementById('leaveDate').value = today;
+      document.getElementById('leaveDays').value = '1';
+      renderLeaves();
+    });
+
+    // Init
+    renderLogs();
+    renderLeaves();
+  </script>
+</body>
+</html>

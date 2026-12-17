@@ -34,7 +34,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding-bottom: 92px;
+      padding-bottom: 108px;
     }
 
     /* Header */
@@ -207,7 +207,7 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 10px;
     }
 
@@ -337,9 +337,10 @@
       font-weight: 400;
     }
 
-    /* Form styles */
+    /* Form styles (Fixed iOS Safari date input alignment) */
     .form-group {
       margin-bottom: 12px;
+      min-width: 0;
     }
 
     label {
@@ -352,6 +353,8 @@
 
     input, textarea, select {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       padding: 11px 13px;
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -360,6 +363,18 @@
       color: var(--text);
       font-family: inherit;
       transition: border-color 0.15s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input:not([type="file"]), select {
+      height: 44px;
+      line-height: 20px;
+    }
+
+    input[type="date"] {
+      display: block;
+      text-align: left;
     }
 
     input:focus, textarea:focus, select:focus {
@@ -736,7 +751,7 @@
       <div class="card">
         <div class="card-title">
           <span>特休假額度管理</span>
-          <span class="badge" id="leaveBadge">目前 0 天</span>
+          <span class="badge" id="leaveBadge">本階段 0 天</span>
         </div>
         <div class="notice" id="tenureStatus">
           預計 2027/09/01 起算特休，目前可休天數為 0 天。

@@ -143,17 +143,9 @@
       font-family: inherit;
       color: var(--ink);
     }
-    .quick-btn:active {
-      transform: scale(0.97);
-    }
-    .quick-btn .icon {
-      font-size: 20px;
-      line-height: 1.1;
-    }
-    .quick-btn .label {
-      font-size: 12px;
-      font-weight: 500;
-    }
+    .quick-btn:active { transform: scale(0.97); }
+    .quick-btn .icon { font-size: 20px; line-height: 1.1; }
+    .quick-btn .label { font-size: 12px; font-weight: 500; }
     .bg-milk { background: #F1F4F7; border-color: #DCE3EA; }
     .bg-diaper { background: #F6F2EB; border-color: #E5DCCE; }
     .bg-sleep { background: #F4F1F6; border-color: #E2DCE6; }
@@ -235,28 +227,15 @@
       border: 1px solid transparent;
     }
     .cal-day.empty { cursor: default; }
-    .cal-day.today {
-      background: var(--sand-soft);
-      font-weight: 700;
-      color: var(--ink);
-    }
+    .cal-day.today { background: var(--sand-soft); font-weight: 700; color: var(--ink); }
     .cal-day.selected {
       border-color: var(--accent);
       background: var(--accent-soft);
       color: var(--accent);
       font-weight: 700;
     }
-    .cal-dots {
-      display: flex;
-      gap: 3px;
-      margin-top: 2px;
-      height: 5px;
-    }
-    .dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-    }
+    .cal-dots { display: flex; gap: 3px; margin-top: 2px; height: 5px; }
+    .dot { width: 5px; height: 5px; border-radius: 50%; }
     .dot-log { background: var(--sage); }
     .dot-med { background: var(--terracotta); }
     .dot-leave { background: var(--slate); }
@@ -270,18 +249,10 @@
       font-size: 11px;
       color: var(--muted);
     }
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
 
     /* Timeline Log */
-    .log-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .log-list { display: flex; flex-direction: column; gap: 8px; }
     .log-item {
       display: flex;
       align-items: center;
@@ -291,21 +262,9 @@
       padding: 10px 12px;
       border-radius: 10px;
     }
-    .log-item.is-leave {
-      background: var(--slate-soft);
-      border-color: #CBD5E0;
-    }
-    .log-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .log-time {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
-      min-width: 42px;
-    }
+    .log-item.is-leave { background: var(--slate-soft); border-color: #CBD5E0; }
+    .log-left { display: flex; align-items: center; gap: 10px; }
+    .log-time { font-size: 12px; font-weight: 500; color: var(--muted); min-width: 42px; }
     .log-icon { font-size: 16px; }
     .log-text { font-size: 13.5px; font-weight: 400; color: var(--ink); }
     .del-btn {
@@ -316,12 +275,7 @@
       cursor: pointer;
       padding: 2px 6px;
     }
-    .empty-state {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      padding: 16px 0;
-    }
+    .empty-state { text-align: center; color: var(--muted); font-size: 13px; padding: 14px 0; }
 
     /* Checklist & Inputs */
     .checklist-item {
@@ -332,27 +286,10 @@
       border-bottom: 1px solid #EFECE6;
     }
     .checklist-item:last-child { border-bottom: none; }
-    .checklist-label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13.5px;
-      cursor: pointer;
-    }
-    .checklist-label input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--accent);
-    }
-    .done-text {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-    .input-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .checklist-label { display: flex; align-items: center; gap: 10px; font-size: 13.5px; cursor: pointer; }
+    .checklist-label input { width: 16px; height: 16px; accent-color: var(--accent); }
+    .done-text { text-decoration: line-through; color: var(--muted); }
+    .input-row { display: flex; gap: 8px; margin-top: 10px; }
     input[type="text"], input[type="number"], textarea {
       width: 100%;
       border: 1px solid var(--line);
@@ -364,10 +301,7 @@
       color: var(--ink);
       outline: none;
     }
-    input:focus, textarea:focus {
-      border-color: var(--accent);
-      background: #FFFFFF;
-    }
+    input:focus, textarea:focus { border-color: var(--accent); background: #FFFFFF; }
     .pill-btn {
       background: var(--accent);
       color: #FFFFFF;
@@ -380,11 +314,9 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .pill-btn:active {
-      opacity: 0.9;
-    }
+    .pill-btn:active { opacity: 0.9; }
 
-    /* Agreement & Leave Summary */
+    /* Agreement & Salary Summary */
     .salary-box {
       background: var(--accent-soft);
       border: 1px solid #CFD9D2;
@@ -394,11 +326,22 @@
       margin-bottom: 12px;
     }
     .salary-num {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 700;
       margin: 4px 0;
       color: var(--accent);
     }
+    .salary-split {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #CFD9D2;
+    }
+    .split-item .split-val { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .split-item .split-label { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
     .leave-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -412,27 +355,65 @@
       padding: 10px 6px;
       text-align: center;
     }
-    .stat-num {
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .stat-label {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .stat-num { font-size: 19px; font-weight: 700; color: var(--ink); }
+    .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
     .agree-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 9px 0;
       border-bottom: 1px solid #EFECE6;
-      font-size: 13.5px;
+      font-size: 13px;
     }
     .agree-row:last-child { border-bottom: none; }
-    .agree-label { color: var(--muted); }
-    .agree-val { font-weight: 500; color: var(--ink); }
+    .agree-label { color: var(--muted); white-space: nowrap; }
+    .agree-val { font-weight: 500; color: var(--ink); text-align: right; }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .tag {
+      background: #FAF9F7;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .tag.accent {
+      background: var(--accent-soft);
+      border-color: #CFD9D2;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid #EFECE6;
+      font-size: 13px;
+    }
+    .rule-item:last-child { border-bottom: none; }
+    .rule-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
 
     /* Bottom Navigation */
     .bottom-nav {
@@ -464,11 +445,7 @@
       font-weight: 500;
     }
     .nav-btn .nav-icon { font-size: 18px; }
-    .nav-btn.active {
-      color: var(--accent);
-      font-weight: 700;
-      background: var(--accent-soft);
-    }
+    .nav-btn.active { color: var(--accent); font-weight: 700; background: var(--accent-soft); }
 
     /* Modal */
     .modal-backdrop {
@@ -494,12 +471,7 @@
       from { transform: translateY(100%); }
       to { transform: translateY(0); }
     }
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 14px 0;
-    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
     .chip {
       background: #FAF9F7;
       border: 1px solid var(--line);
@@ -535,10 +507,7 @@
       z-index: 100;
       box-shadow: 0 4px 12px rgba(0,0,0,0.12);
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .hidden { display: none !important; }
   </style>
@@ -552,7 +521,6 @@
     <div class="header">
       <div class="brand">
         <div class="avatar-box" aria-hidden="true">
-          <!-- Minimalist Line-art Botanical/Baby Badge SVG -->
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 21c0-5 4-9 9-9-1 5-5 9-9 9z"/>
             <path d="M12 21c0-5-4-9-9-9 1 5 5 9 9 9z"/>
@@ -561,8 +529,8 @@
           </svg>
         </div>
         <div>
-          <h1 class="brand-title">寶寶日常聯絡簿</h1>
-          <p class="brand-sub">托育作息與約定管理</p>
+          <h1 class="brand-title">小寶日常聯絡簿</h1>
+          <p class="brand-sub">到府托育作息與約定管理</p>
         </div>
       </div>
       <div class="date-badge" id="selectedDateBadge">12/17</div>
@@ -570,7 +538,6 @@
 
     <!-- TAB 1: DAILY -->
     <div id="tab-daily">
-      <!-- Quick Actions -->
       <div class="card">
         <div class="card-title">
           <span>快速記錄</span>
@@ -604,7 +571,6 @@
         </div>
       </div>
 
-      <!-- Calendar -->
       <div class="card">
         <div class="cal-header">
           <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
@@ -619,13 +585,11 @@
         </div>
       </div>
 
-      <!-- Today's Mood -->
       <div class="card">
         <div class="card-title">今日狀態</div>
         <div class="mood-row" id="moodRow"></div>
       </div>
 
-      <!-- Timeline -->
       <div class="card">
         <div class="card-title">
           <span>作息與請假紀錄</span>
@@ -634,13 +598,11 @@
         <div class="log-list" id="logList"></div>
       </div>
 
-      <!-- Today's Highlight -->
       <div class="card">
-        <div class="card-title">今日觀察與備註</div>
-        <textarea id="highlightInput" rows="2" placeholder="記錄寶寶今日表現、特殊狀況或接送提醒…" oninput="saveHighlight()"></textarea>
+        <div class="card-title">今日觀察與活動紀錄</div>
+        <textarea id="highlightInput" rows="2" placeholder="記錄小寶今日表現、活動互動或接送提醒…" oninput="saveHighlight()"></textarea>
       </div>
 
-      <!-- Supplies Checklist -->
       <div class="card">
         <div class="card-title">用品與提醒清單</div>
         <div id="checklist"></div>
@@ -653,6 +615,69 @@
 
     <!-- TAB 2: AGREEMENT & LEAVE SUMMARY -->
     <div id="tab-agree" class="hidden">
+      <!-- Salary Card -->
+      <div class="card">
+        <div class="card-title">
+          <span>托育費用與補助申報</span>
+          <span class="badge-pill">已付預付 $15,000</span>
+        </div>
+        <div class="salary-box">
+          <div style="font-size:12px; color:var(--muted);">每月總費用（含三節、年終）</div>
+          <div class="salary-num" id="displayTotalSalary">$60,000</div>
+          <div class="salary-split">
+            <div class="split-item">
+              <div class="split-val" id="displayPrepaid">$15,000</div>
+              <div class="split-label">預付金額</div>
+            </div>
+            <div class="split-item">
+              <div class="split-val" id="displayGovBase">$45,000</div>
+              <div class="split-label">政府申請基準</div>
+            </div>
+            <div class="split-item">
+              <div class="split-val" id="displayBonusPart">$15,000</div>
+              <div class="split-label">三節與年終</div>
+            </div>
+          </div>
+        </div>
+        <div class="agree-row">
+          <span class="agree-label">服務包含項目</span>
+          <div class="tag-list" style="justify-content:flex-end;">
+            <span class="tag accent">餐費</span>
+            <span class="tag accent">洗小寶衣服</span>
+            <span class="tag accent">未來副食品</span>
+            <span class="tag accent">幫小寶洗澡</span>
+            <span class="tag accent">聯絡簿</span>
+            <span class="tag accent">大月齡活動</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Care Agreement Terms -->
+      <div class="card">
+        <div class="card-title">約定守則與資格</div>
+        <div class="rule-item">
+          <span class="rule-num">1</span>
+          <div><strong>到府更衣：</strong>到府後會先更換衣物再接觸小寶。</div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">2</span>
+          <div><strong>監視器同意：</strong>家長端可裝設監視器。</div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">3</span>
+          <div><strong>零 3C 原則：</strong>不會給小寶觀看 3C 產品。</div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">4</span>
+          <div><strong>特休約定：</strong>滿半年 <strong>3 天</strong>特休；滿一年 <strong>7 天</strong>特休。</div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">5</span>
+          <div><strong>良民證與證照：</strong>具備<strong>良民證</strong>；證照持有<strong>泌乳師</strong>、<strong>月嫂</strong>（無其他證照）。</div>
+        </div>
+      </div>
+
+      <!-- Leave Summary -->
       <div class="card">
         <div class="card-title">
           <span>本月請假統計</span>
@@ -668,58 +693,38 @@
             <div class="stat-label">保姆請假</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num" id="statOtherLeave">0</div>
-            <div class="stat-label">調休/停托</div>
+            <div class="stat-num" id="statSpecialLeave">0</div>
+            <div class="stat-label">特休 / 調休</div>
           </div>
         </div>
         <div id="leaveHistoryList" class="log-list"></div>
       </div>
 
+      <!-- Edit Agreement -->
       <div class="card">
-        <div class="card-title">托育約定與薪資</div>
-        <div class="salary-box">
-          <div style="font-size:12px; color:var(--muted);">本月約定薪資</div>
-          <div class="salary-num" id="displaySalary">$18,000</div>
-          <div style="font-size:12px; color:var(--ink);" id="displaySchedule">週一至週五 08:30 - 17:30</div>
-        </div>
-        <div class="agree-row">
-          <span class="agree-label">保姆稱呼</span>
-          <span class="agree-val" id="displayNanny">小美保姆</span>
-        </div>
-        <div class="agree-row">
-          <span class="agree-label">發薪日</span>
-          <span class="agree-val" id="displayPayday">每月 5 號</span>
-        </div>
-        <div class="agree-row">
-          <span class="agree-label">請假與調休約定</span>
-          <span class="agree-val" id="displayLeaveRule">提前一天通知</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">編輯約定內容</div>
+        <div class="card-title">編輯費用與備註</div>
         <div style="display:flex; flex-direction:column; gap:10px;">
-          <div>
-            <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">月薪金額（元）</div>
-            <input type="number" id="inputSalary" />
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div>
+              <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">每月總費用（元）</div>
+              <input type="number" id="inputTotalSalary" />
+            </div>
+            <div>
+              <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">預付金額（元）</div>
+              <input type="number" id="inputPrepaid" />
+            </div>
           </div>
-          <div>
-            <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">托育時間</div>
-            <input type="text" id="inputSchedule" />
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div>
+              <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">政府申請基準（元）</div>
+              <input type="number" id="inputGovBase" />
+            </div>
+            <div>
+              <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">三節與年終差額</div>
+              <input type="number" id="inputBonusPart" disabled style="color:var(--muted);" />
+            </div>
           </div>
-          <div>
-            <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">保姆稱呼</div>
-            <input type="text" id="inputNanny" />
-          </div>
-          <div>
-            <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">發薪日</div>
-            <input type="text" id="inputPayday" />
-          </div>
-          <div>
-            <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">請假約定說明</div>
-            <input type="text" id="inputLeaveRule" />
-          </div>
-          <button class="pill-btn" style="padding:11px; width:100%; margin-top:4px;" onclick="saveAgreement()">儲存約定</button>
+          <button class="pill-btn" style="padding:11px; width:100%; margin-top:4px;" onclick="saveAgreement()">更新費用設定</button>
         </div>
       </div>
     </div>
@@ -751,7 +756,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'nanny_app_mature_v3';
+    const STORAGE_KEY = 'nanny_app_mature_v4';
     const MOODS = [
       { id: 'happy', emoji: '😊', label: '精神佳' },
       { id: 'good', emoji: '🙂', label: '穩定' },
@@ -766,21 +771,19 @@
       sleep: { title: '小睡記錄', icon: '🌙', chips: ['開始小睡', '起床了', '睡了30分鐘', '睡了1小時', '睡了2小時'] },
       food: { title: '副食品 / 點心', icon: '🥣', chips: ['全部吃完', '吃一半', '少量進食', '水果點心', '喝水'] },
       med: { title: '體溫 / 用藥', icon: '🌡️', chips: ['36.5°C', '37.0°C', '37.5°C', '38.0°C 發燒', '已餵藥'] },
-      leave: { title: '請假 / 調休登記', icon: '📅', chips: ['家長請假(半天)', '家長請假(全天)', '保姆請假(全天)', '調休/補班', '國定假日停托'] }
+      leave: { title: '請假 / 特休 / 調休', icon: '📅', chips: ['家長請假(半天)', '家長請假(全天)', '保姆請假(全天)', '保姆特休(半年3天/年7天)', '調休/補班', '國定假日停托'] }
     };
 
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
       days: {},
       checklist: [
         { text: '尿布即將用罄，請協助補充', done: false },
-        { text: '備用衣物 2 套', done: true }
+        { text: '小寶換洗衣物', done: true }
       ],
       agreement: {
-        salary: 18000,
-        schedule: '週一至週五 08:30 - 17:30',
-        nanny: '小美保姆',
-        payday: '每月 5 號',
-        leaveRule: '提前一天通知'
+        totalSalary: 60000,
+        prepaid: 15000,
+        govBase: 45000
       }
     };
 
@@ -1020,13 +1023,13 @@
       renderLogs();
       renderCalendar();
       renderLeaveSummary();
-      showToast(activeModalType === 'leave' ? '已登記請假 / 調休' : '已儲存記錄');
+      showToast(activeModalType === 'leave' ? '已登記請假 / 特休' : '已儲存記錄');
     }
 
     function renderLeaveSummary() {
       const prefix = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-`;
       document.getElementById('leaveMonthLabel').textContent = `${viewMonth + 1}月`;
-      let parentCount = 0, nannyCount = 0, otherCount = 0;
+      let parentCount = 0, nannyCount = 0, specialCount = 0;
       const items = [];
       Object.keys(state.days).sort().reverse().forEach(dStr => {
         if (!dStr.startsWith(prefix)) return;
@@ -1035,17 +1038,17 @@
           if (l.type === 'leave') {
             if (l.text.includes('家長請假')) parentCount++;
             else if (l.text.includes('保姆請假')) nannyCount++;
-            else otherCount++;
+            else specialCount++;
             items.push({ date: dStr.slice(5).replace('-', '/'), text: l.text });
           }
         });
       });
       document.getElementById('statParentLeave').textContent = parentCount;
       document.getElementById('statNannyLeave').textContent = nannyCount;
-      document.getElementById('statOtherLeave').textContent = otherCount;
+      document.getElementById('statSpecialLeave').textContent = specialCount;
       const list = document.getElementById('leaveHistoryList');
       if (items.length === 0) {
-        list.innerHTML = `<div class="empty-state">本月目前無請假或調休紀錄</div>`;
+        list.innerHTML = `<div class="empty-state">本月目前無請假或特休紀錄</div>`;
       } else {
         list.innerHTML = items.map(it => `
           <div class="log-item is-leave">
@@ -1061,27 +1064,24 @@
 
     function renderAgreement() {
       const a = state.agreement;
-      document.getElementById('displaySalary').textContent = `$${Number(a.salary).toLocaleString()}`;
-      document.getElementById('displaySchedule').textContent = a.schedule;
-      document.getElementById('displayNanny').textContent = a.nanny;
-      document.getElementById('displayPayday').textContent = a.payday;
-      document.getElementById('displayLeaveRule').textContent = a.leaveRule || '提前一天通知';
-      document.getElementById('inputSalary').value = a.salary;
-      document.getElementById('inputSchedule').value = a.schedule;
-      document.getElementById('inputNanny').value = a.nanny;
-      document.getElementById('inputPayday').value = a.payday;
-      document.getElementById('inputLeaveRule').value = a.leaveRule || '';
+      const bonusPart = Math.max(0, Number(a.totalSalary) - Number(a.govBase));
+      document.getElementById('displayTotalSalary').textContent = `$${Number(a.totalSalary).toLocaleString()}`;
+      document.getElementById('displayPrepaid').textContent = `$${Number(a.prepaid).toLocaleString()}`;
+      document.getElementById('displayGovBase').textContent = `$${Number(a.govBase).toLocaleString()}`;
+      document.getElementById('displayBonusPart').textContent = `$${bonusPart.toLocaleString()}`;
+      document.getElementById('inputTotalSalary').value = a.totalSalary;
+      document.getElementById('inputPrepaid').value = a.prepaid;
+      document.getElementById('inputGovBase').value = a.govBase;
+      document.getElementById('inputBonusPart').value = bonusPart;
     }
 
     function saveAgreement() {
-      state.agreement.salary = Number(document.getElementById('inputSalary').value) || 0;
-      state.agreement.schedule = document.getElementById('inputSchedule').value.trim() || '-';
-      state.agreement.nanny = document.getElementById('inputNanny').value.trim() || '-';
-      state.agreement.payday = document.getElementById('inputPayday').value.trim() || '-';
-      state.agreement.leaveRule = document.getElementById('inputLeaveRule').value.trim() || '-';
+      state.agreement.totalSalary = Number(document.getElementById('inputTotalSalary').value) || 0;
+      state.agreement.prepaid = Number(document.getElementById('inputPrepaid').value) || 0;
+      state.agreement.govBase = Number(document.getElementById('inputGovBase').value) || 0;
       saveState();
       renderAgreement();
-      showToast('約定內容已更新');
+      showToast('費用設定已更新');
     }
 
     function switchTab(tab) {

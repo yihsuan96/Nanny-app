@@ -3,1189 +3,1096 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="小寶育兒本" />
-  <title>小寶到府保母協作本</title>
+  <title>寶寶日常聯絡簿 Nanny-app</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FAF8F5;
-      --card: #FFFFFF;
-      --text: #3A322C;
-      --muted: #8E8278;
-      --border: #EDE7DF;
-      --accent: #8C735B;
-      --accent-dark: #6E5844;
-      --accent-soft: #F3EFEA;
-      --pill-bg: #F5F1EC;
-      --shadow: 0 4px 16px rgba(58, 50, 44, 0.04);
-      --radius: 18px;
+      --bg: #F6F4F0;
+      --paper: #FFFFFF;
+      --ink: #2C2A27;
+      --muted: #787269;
+      --line: #E2DDD5;
+      --accent: #3D5245;        /* 沉穩鼠尾草深綠 */
+      --accent-soft: #EBF0EC;
+      --sage: #6C8575;
+      --terracotta: #B66E57;    /* 莫蘭迪磚紅（體溫/藥） */
+      --terracotta-soft: #F7ECE8;
+      --slate: #5E6E82;         /* 霧藍灰（請假/調休） */
+      --slate-soft: #EDF1F5;
+      --sand: #C9B296;
+      --sand-soft: #F5EFE6;
+      --shadow: 0 2px 12px rgba(44, 42, 39, 0.05);
+      --radius: 16px;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Hiragino Sans", sans-serif;
+      margin: 0;
+      padding: 0 0 88px 0;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
       background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      padding-bottom: 108px;
-    }
-
-    /* Header */
-    header {
-      background: rgba(250, 248, 245, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 20px 12px;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .header-inner {
-      max-width: 600px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    header h1 {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      color: var(--text);
-    }
-
-    header p {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .status-dot {
-      font-size: 11px;
-      color: var(--accent-dark);
-      background: var(--accent-soft);
-      border: 1px solid var(--border);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.5;
+      letter-spacing: 0.2px;
     }
 
     .container {
-      max-width: 600px;
+      max-width: 480px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 18px 16px 24px;
     }
 
-    .tab-panel {
-      display: none;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Regular Cards */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .card-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 12px;
+    /* Header */
+    .header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
     }
-
-    .badge {
-      font-size: 11px;
-      font-weight: 600;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      padding: 2px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-
-    .notice {
-      font-size: 12px;
-      color: var(--accent-dark);
-      background: var(--accent-soft);
+    .avatar-box {
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      line-height: 1.5;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 10px;
-    }
-
-    .stat-box {
-      background: var(--pill-bg);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .stat-value {
-      font-size: 22px;
-      font-weight: 700;
-      margin-top: 2px;
-      color: var(--text);
-    }
-
-    .stat-unit {
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--muted);
-      margin-left: 2px;
-    }
-
-    /* Compact List Items for Contract / Info */
-    .compact-list .list-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
-
-    .compact-list .list-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .list-item .label {
-      color: var(--muted);
-    }
-
-    .list-item .value {
-      font-weight: 600;
-      color: var(--text);
-      text-align: right;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tag {
-      font-size: 12px;
-      font-weight: 500;
-      background: var(--pill-bg);
-      color: var(--text);
-      padding: 5px 11px;
-      border-radius: 999px;
-    }
-
-    .rule-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 7px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
-
-    .rule-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .rule-num {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
       background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-size: 11px;
-      font-weight: 700;
+      border: 1px solid #CFD9D2;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      margin-top: 2px;
+      color: var(--accent);
     }
-
-    /* Quick Links Placeholder */
-    .quick-links {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
     }
-
-    .quick-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 8px;
-      text-decoration: none;
-      color: var(--text);
+    .brand-sub {
       font-size: 12px;
-      font-weight: 600;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-    }
-
-    .quick-btn span {
-      font-size: 11px;
       color: var(--muted);
+      margin: 2px 0 0 0;
       font-weight: 400;
     }
-
-    /* Calendar Widget */
-    .cal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .cal-month-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .cal-nav-btn {
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      border: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .cal-weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      text-align: center;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .cal-days {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-    }
-
-    .cal-day {
-      position: relative;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text);
+    .date-badge {
+      background: var(--paper);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
       font-size: 13px;
       font-weight: 500;
+      color: var(--accent);
+    }
+
+    /* Card */
+    .card {
+      background: var(--paper);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 12px 0;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .cal-day.empty {
-      cursor: default;
-    }
-
-    .cal-day.today {
-      background: var(--pill-bg);
-      font-weight: 700;
-    }
-
-    .cal-day.selected {
-      background: var(--accent);
-      color: #FFFFFF;
-      font-weight: 700;
-    }
-
-    .cal-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--accent);
-      position: absolute;
-      bottom: 4px;
-    }
-
-    .cal-day.selected .cal-dot {
-      background: #FFFFFF;
-    }
-
-    .cal-footer {
-      display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--muted);
+      color: var(--ink);
     }
-
-    .cal-actions {
-      display: flex;
-      gap: 6px;
-    }
-
-    /* Form styles (Fixed iOS Safari date input alignment) */
-    .form-group {
-      margin-bottom: 12px;
-      min-width: 0;
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    input, textarea, select {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 14px;
-      background: #FAF8F5;
-      color: var(--text);
-      font-family: inherit;
-      transition: border-color 0.15s;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-
-    input:not([type="file"]), select {
-      height: 44px;
-      line-height: 20px;
-    }
-
-    input[type="date"] {
-      display: block;
-      text-align: left;
-    }
-
-    input:focus, textarea:focus, select:focus {
-      outline: none;
-      border-color: var(--accent);
-      background: #FFFFFF;
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 74px;
-    }
-
-    button.btn {
-      width: 100%;
-      padding: 12px;
-      background: var(--accent);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-      cursor: pointer;
-    }
-
-    button.btn:active {
-      background: var(--accent-dark);
-    }
-
-    button.btn-secondary {
+    .badge-pill {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--accent);
       background: var(--accent-soft);
-      color: var(--accent-dark);
-      border: none;
-      padding: 6px 11px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 2px 8px;
+      border-radius: 6px;
     }
 
-    button.btn-outline {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .photo-preview-grid {
+    /* Quick Action Buttons */
+    .quick-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 10px;
     }
-
-    .photo-preview-grid img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .log-entry {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-top: 10px;
-      background: #FCFBF9;
-      font-size: 13px;
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-
-    .log-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    .log-meta {
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .log-meta strong {
-      color: var(--text);
-    }
-
-    .log-photos {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .log-photos img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-
-    /* Tenure Stage Row */
-    .stage-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 12px;
+    .quick-btn {
+      background: #FAF9F7;
+      border: 1px solid var(--line);
       border-radius: 12px;
-      background: var(--pill-bg);
-      margin-bottom: 8px;
-      font-size: 12px;
-    }
-    .stage-row:last-child {
-      margin-bottom: 0;
-    }
-    .stage-name {
-      font-weight: 600;
-      color: var(--text);
-    }
-    .stage-date {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 1px;
-    }
-    .stage-days {
-      font-weight: 700;
-      color: var(--accent-dark);
-      white-space: nowrap;
-    }
-
-    /* Bottom Navigation */
-    nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
+      padding: 11px 6px;
       display: flex;
-      justify-content: space-around;
-      padding: 10px 0 env(safe-area-inset-bottom, 12px);
-      z-index: 20;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      font-family: inherit;
+      color: var(--ink);
     }
-
-    nav button {
-      background: none;
-      border: none;
-      font-size: 11px;
+    .quick-btn:active {
+      transform: scale(0.97);
+    }
+    .quick-btn .icon {
+      font-size: 20px;
+      line-height: 1.1;
+    }
+    .quick-btn .label {
+      font-size: 12px;
       font-weight: 500;
+    }
+    .bg-milk { background: #F1F4F7; border-color: #DCE3EA; }
+    .bg-diaper { background: #F6F2EB; border-color: #E5DCCE; }
+    .bg-sleep { background: #F4F1F6; border-color: #E2DCE6; }
+    .bg-food { background: var(--accent-soft); border-color: #D2DFD6; }
+    .bg-med { background: var(--terracotta-soft); border-color: #E7CFC7; }
+    .bg-leave { background: var(--slate-soft); border-color: #D0D9E3; }
+
+    /* Mood Stickers */
+    .mood-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .mood-btn {
+      flex: 1;
+      border: 1px solid var(--line);
+      background: #FAF9F7;
+      border-radius: 10px;
+      padding: 8px 2px;
+      font-size: 11px;
+      font-family: inherit;
+      font-weight: 400;
       color: var(--muted);
-      padding: 4px 20px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
+      transition: all 0.15s ease;
+    }
+    .mood-btn .emoji { font-size: 18px; filter: grayscale(0.2); }
+    .mood-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .mood-btn.active .emoji { filter: none; }
+
+    /* Calendar */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .cal-nav {
+      background: #FAF9F7;
+      border: 1px solid var(--line);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      gap: 4px;
+    }
+    .cal-weekday {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      padding-bottom: 6px;
+    }
+    .cal-day {
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 400;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .cal-day.empty { cursor: default; }
+    .cal-day.today {
+      background: var(--sand-soft);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .cal-day.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .cal-dots {
+      display: flex;
+      gap: 3px;
+      margin-top: 2px;
+      height: 5px;
+    }
+    .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+    .dot-log { background: var(--sage); }
+    .dot-med { background: var(--terracotta); }
+    .dot-leave { background: var(--slate); }
+    .cal-legend {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #EFECE6;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    nav button.active {
-      color: var(--accent-dark);
+    /* Timeline Log */
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FAF9F7;
+      border: 1px solid #EAE6DF;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+    .log-item.is-leave {
+      background: var(--slate-soft);
+      border-color: #CBD5E0;
+    }
+    .log-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .log-time {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      min-width: 42px;
+    }
+    .log-icon { font-size: 16px; }
+    .log-text { font-size: 13.5px; font-weight: 400; color: var(--ink); }
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: #B0AAA0;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 16px 0;
+    }
+
+    /* Checklist & Inputs */
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid #EFECE6;
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .checklist-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+    }
+    .done-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #FAF9F7;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      outline: none;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+      background: #FFFFFF;
+    }
+    .pill-btn {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 0 16px;
+      font-family: inherit;
+      font-weight: 500;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill-btn:active {
+      opacity: 0.9;
+    }
+
+    /* Agreement & Leave Summary */
+    .salary-box {
+      background: var(--accent-soft);
+      border: 1px solid #CFD9D2;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .salary-num {
+      font-size: 26px;
+      font-weight: 700;
+      margin: 4px 0;
+      color: var(--accent);
+    }
+    .leave-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      background: #FAF9F7;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .agree-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #EFECE6;
+      font-size: 13.5px;
+    }
+    .agree-row:last-child { border-bottom: none; }
+    .agree-label { color: var(--muted); }
+    .agree-val { font-weight: 500; color: var(--ink); }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 14px;
+      z-index: 20;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-family: inherit;
+      font-size: 11.5px;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 5px 26px;
+      border-radius: 10px;
+      font-weight: 500;
+    }
+    .nav-btn .nav-icon { font-size: 18px; }
+    .nav-btn.active {
+      color: var(--accent);
+      font-weight: 700;
+      background: var(--accent-soft);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 42, 39, 0.4);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-sheet {
+      background: var(--paper);
+      width: 100%;
+      max-width: 480px;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      padding: 20px 18px 28px;
+      animation: slideUp 0.2s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .chip {
+      background: #FAF9F7;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .chip.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
       font-weight: 700;
     }
 
-    .nav-icon {
-      font-size: 20px;
-      line-height: 1;
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
-    /* 列印專用樣式 */
-    @media print {
-      body {
-        background: #fff;
-        padding-bottom: 0;
-      }
-      nav, .no-print, .btn-outline, header p, .status-dot {
-        display: none !important;
-      }
-      header {
-        position: static;
-        background: #fff;
-        border-bottom: 2px solid #3A322C;
-        padding: 10px 0 14px;
-      }
-      .container {
-        max-width: 100%;
-        padding: 0;
-      }
-      .card {
-        border: none;
-        box-shadow: none;
-        padding: 0;
-        margin-top: 16px;
-      }
-      .log-entry {
-        background: #fff;
-        border: 1px solid #d4d4d8;
-        margin-bottom: 12px;
-      }
-    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="header-inner">
-      <div>
-        <h1>小寶育兒聯絡本</h1>
-        <p>每日紀錄・照片・特休與約定備忘</p>
+  <div class="toast" id="toast">已儲存記錄</div>
+
+  <div class="container">
+    <!-- Minimal Editorial Header -->
+    <div class="header">
+      <div class="brand">
+        <div class="avatar-box" aria-hidden="true">
+          <!-- Minimalist Line-art Botanical/Baby Badge SVG -->
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21c0-5 4-9 9-9-1 5-5 9-9 9z"/>
+            <path d="M12 21c0-5-4-9-9-9 1 5 5 9 9 9z"/>
+            <path d="M12 21V9"/>
+            <circle cx="12" cy="6" r="2.5"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">寶寶日常聯絡簿</h1>
+          <p class="brand-sub">托育作息與約定管理</p>
+        </div>
       </div>
-      <div class="status-dot">雛形測試</div>
+      <div class="date-badge" id="selectedDateBadge">12/17</div>
     </div>
-  </header>
 
-  <main class="container">
-    <!-- Tab 1: 聯絡簿（預設首頁，日常使用為主） -->
-    <section id="tab-log" class="tab-panel active">
-      <div class="quick-links no-print">
-        <a class="quick-btn" href="javascript:void(0)" onclick="alert('之後接好雲端或 Google 表單後，點這裡就能直接填寫！')">
-          <div>📝 保母填寫入口</div>
-          <span>待綁定雲端同步</span>
-        </a>
-        <a class="quick-btn" href="javascript:void(0)" onclick="alert('之後接好雲端後，你跟先生點這裡就能同步查看！')">
-          <div>👨‍👩‍👧 爸媽雲端紀錄</div>
-          <span>待綁定雲端同步</span>
-        </a>
+    <!-- TAB 1: DAILY -->
+    <div id="tab-daily">
+      <!-- Quick Actions -->
+      <div class="card">
+        <div class="card-title">
+          <span>快速記錄</span>
+          <span class="badge-pill">含請假登記</span>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-btn bg-milk" onclick="openModal('milk')">
+            <span class="icon">🍼</span>
+            <span class="label">喝奶</span>
+          </button>
+          <button class="quick-btn bg-diaper" onclick="openModal('diaper')">
+            <span class="icon">🧻</span>
+            <span class="label">尿布</span>
+          </button>
+          <button class="quick-btn bg-sleep" onclick="openModal('sleep')">
+            <span class="icon">🌙</span>
+            <span class="label">小睡</span>
+          </button>
+          <button class="quick-btn bg-food" onclick="openModal('food')">
+            <span class="icon">🥣</span>
+            <span class="label">副食品</span>
+          </button>
+          <button class="quick-btn bg-med" onclick="openModal('med')">
+            <span class="icon">🌡️</span>
+            <span class="label">體溫/藥</span>
+          </button>
+          <button class="quick-btn bg-leave" onclick="openModal('leave')">
+            <span class="icon">📅</span>
+            <span class="label">請假/調休</span>
+          </button>
+        </div>
       </div>
 
-      <!-- 互動式月曆（點選日期查看/新增） -->
-      <div class="card no-print">
-        <div class="card-title">
-          <span>點選日期查看紀錄</span>
-          <span class="badge">圓點＝有紀錄</span>
-        </div>
+      <!-- Calendar -->
+      <div class="card">
         <div class="cal-header">
-          <button type="button" class="cal-nav-btn" id="calPrev" aria-label="上個月">‹</button>
-          <div class="cal-month-title" id="calTitle">2026年 12月</div>
-          <button type="button" class="cal-nav-btn" id="calNext" aria-label="下個月">›</button>
+          <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
+          <span style="font-weight:700; font-size:14.5px;" id="calTitle">2026年 12月</span>
+          <button class="cal-nav" onclick="changeMonth(1)">›</button>
         </div>
-        <div class="cal-weekdays">
-          <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
-        </div>
-        <div class="cal-days" id="calDays"></div>
-        <div class="cal-footer">
-          <div id="calSelectedText">目前顯示：全部日期</div>
-          <div class="cal-actions">
-            <button type="button" class="btn-outline" id="calTodayBtn">今天</button>
-            <button type="button" class="btn-secondary" id="calShowAllBtn">全部</button>
-          </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <span class="legend-item"><span class="dot dot-log"></span>日常</span>
+          <span class="legend-item"><span class="dot dot-med"></span>體溫/藥</span>
+          <span class="legend-item"><span class="dot dot-leave"></span>請假/調休</span>
         </div>
       </div>
 
-      <div class="card no-print">
-        <div class="card-title">
-          <span>新增當日紀錄</span>
-          <span class="badge">僅存本機測試</span>
-        </div>
-        <form id="logForm">
-          <div class="grid-2">
-            <div class="form-group">
-              <label for="logDate">日期</label>
-              <input type="date" id="logDate" required />
-            </div>
-            <div class="form-group">
-              <label for="logTemp">體溫 (°C)</label>
-              <input type="number" step="0.1" id="logTemp" placeholder="例：36.5" />
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="logMeal">喝奶 / 副食品狀況</label>
-            <input type="text" id="logMeal" placeholder="例：09:00 150ml、12:30 十倍粥 50ml" />
-          </div>
-          <div class="form-group">
-            <label for="logSleep">睡眠與排泄</label>
-            <input type="text" id="logSleep" placeholder="例：小睡 1.5h，尿布 5 次、大便 1 次" />
-          </div>
-          <div class="form-group">
-            <label for="logBath">洗澡 / 洗衣 / 活動備註</label>
-            <textarea id="logBath" placeholder="例：已完成洗澡、小寶衣物已清洗；下午玩黑白卡 15 分鐘"></textarea>
-          </div>
-          <div class="form-group">
-            <label for="logPhotos">上傳小朋友照片（可複選）</label>
-            <input type="file" id="logPhotos" accept="image/*" multiple />
-            <div id="photoPreview" class="photo-preview-grid"></div>
-          </div>
-          <button type="submit" class="btn">儲存今日紀錄</button>
-        </form>
+      <!-- Today's Mood -->
+      <div class="card">
+        <div class="card-title">今日狀態</div>
+        <div class="mood-row" id="moodRow"></div>
       </div>
 
+      <!-- Timeline -->
       <div class="card">
         <div class="card-title">
-          <span><span id="logListTitle">歷史紀錄與照片</span> <span id="logCount" class="badge" style="margin-left:6px;">0 筆</span></span>
-          <button type="button" class="btn-secondary no-print" onclick="window.print()">列印 / 存 PDF</button>
+          <span>作息與請假紀錄</span>
+          <span style="font-size:12px; color:var(--muted); font-weight:400;" id="logCount">0 筆</span>
         </div>
-        <div id="logList">
-          <p style="font-size: 13px; color: var(--muted);">目前尚無紀錄，新增後將顯示於此。</p>
+        <div class="log-list" id="logList"></div>
+      </div>
+
+      <!-- Today's Highlight -->
+      <div class="card">
+        <div class="card-title">今日觀察與備註</div>
+        <textarea id="highlightInput" rows="2" placeholder="記錄寶寶今日表現、特殊狀況或接送提醒…" oninput="saveHighlight()"></textarea>
+      </div>
+
+      <!-- Supplies Checklist -->
+      <div class="card">
+        <div class="card-title">用品與提醒清單</div>
+        <div id="checklist"></div>
+        <div class="input-row">
+          <input type="text" id="newCheckItem" placeholder="例如：補充尿布、攜帶備用衣物" onkeypress="if(event.key==='Enter') addCheckItem()" />
+          <button class="pill-btn" onclick="addCheckItem()">新增</button>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- Tab 2: 特休假 -->
-    <section id="tab-leave" class="tab-panel">
+    <!-- TAB 2: AGREEMENT & LEAVE SUMMARY -->
+    <div id="tab-agree" class="hidden">
       <div class="card">
         <div class="card-title">
-          <span>特休假額度管理</span>
-          <span class="badge" id="leaveBadge">本階段 0 天</span>
+          <span>本月請假統計</span>
+          <span class="badge-pill" id="leaveMonthLabel">12月</span>
         </div>
-        <div class="notice" id="tenureStatus">
-          預計 2027/09/01 起算特休，目前可休天數為 0 天。
-        </div>
-
-        <div class="grid-2" style="margin-bottom: 12px;">
+        <div class="leave-stats">
           <div class="stat-box">
-            <div class="stat-label">本階段已休</div>
-            <div class="stat-value"><span id="usedLeaveDays">0</span><span class="stat-unit">天</span></div>
+            <div class="stat-num" id="statParentLeave">0</div>
+            <div class="stat-label">家長請假</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">本階段剩餘</div>
-            <div class="stat-value"><span id="remainLeaveDays">0</span><span class="stat-unit">天</span></div>
+            <div class="stat-num" id="statNannyLeave">0</div>
+            <div class="stat-label">保姆請假</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statOtherLeave">0</div>
+            <div class="stat-label">調休/停托</div>
           </div>
         </div>
-
-        <div class="form-group">
-          <label for="leaveTier">檢視階段（分段獨立計算，不自動累加）</label>
-          <select id="leaveTier">
-            <option value="0" selected>尚未開始 / 未滿半年（0 天）</option>
-            <option value="3">滿半年（2028/03/01～08/31・3 天）</option>
-            <option value="7">滿一年（2028/09/01～2029/08/31・7 天）</option>
-          </select>
-        </div>
-
-        <form id="leaveForm" style="margin-top: 10px;">
-          <div class="grid-2">
-            <div class="form-group">
-              <label for="leaveDate">請假日期</label>
-              <input type="date" id="leaveDate" required />
-            </div>
-            <div class="form-group">
-              <label for="leaveDays">天數</label>
-              <input type="number" step="0.5" min="0.5" id="leaveDays" value="1" required />
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="leaveNote">備註</label>
-            <input type="text" id="leaveNote" placeholder="例：特休" />
-          </div>
-          <button type="submit" class="btn">登記請假</button>
-        </form>
-        <div id="leaveList" class="compact-list" style="margin-top: 10px;"></div>
+        <div id="leaveHistoryList" class="log-list"></div>
       </div>
 
       <div class="card">
-        <div class="card-title">
-          <span>特休分段明細</span>
-          <span class="badge">不自動累加</span>
+        <div class="card-title">托育約定與薪資</div>
+        <div class="salary-box">
+          <div style="font-size:12px; color:var(--muted);">本月約定薪資</div>
+          <div class="salary-num" id="displaySalary">$18,000</div>
+          <div style="font-size:12px; color:var(--ink);" id="displaySchedule">週一至週五 08:30 - 17:30</div>
         </div>
-        <div class="stage-row">
-          <div>
-            <div class="stage-name">未滿半年</div>
-            <div class="stage-date">2027/09/01 ～ 2028/02/29</div>
-          </div>
-          <div class="stage-days">0 天</div>
+        <div class="agree-row">
+          <span class="agree-label">保姆稱呼</span>
+          <span class="agree-val" id="displayNanny">小美保姆</span>
         </div>
-        <div class="stage-row">
-          <div>
-            <div class="stage-name">滿半年（到期結算）</div>
-            <div class="stage-date">2028/03/01 ～ 2028/08/31</div>
-          </div>
-          <div class="stage-days">3 天</div>
+        <div class="agree-row">
+          <span class="agree-label">發薪日</span>
+          <span class="agree-val" id="displayPayday">每月 5 號</span>
         </div>
-        <div class="stage-row">
-          <div>
-            <div class="stage-name">滿一年（重新計算）</div>
-            <div class="stage-date">2028/09/01 ～ 2029/08/31</div>
-          </div>
-          <div class="stage-days">7 天</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tab 3: 約定備忘（縮小精簡版，不佔版面） -->
-    <section id="tab-info" class="tab-panel">
-      <div class="card compact-list">
-        <div class="card-title">
-          <span>薪資與到職備忘</span>
-          <span class="badge">2027/09/01 起</span>
-        </div>
-        <div class="list-item">
-          <span class="label">每月總費用（含三節年終）</span>
-          <span class="value">$60,000</span>
-        </div>
-        <div class="list-item">
-          <span class="label">政府補助申報（月薪）</span>
-          <span class="value">$45,000</span>
-        </div>
-        <div class="list-item">
-          <span class="label">三節與年終分攤</span>
-          <span class="value">$15,000</span>
-        </div>
-        <div class="list-item">
-          <span class="label">已預付訂金</span>
-          <span class="value">$15,000</span>
-        </div>
-        <div class="list-item">
-          <span class="label">首月尾款參考（扣訂金）</span>
-          <span class="value">$45,000</span>
+        <div class="agree-row">
+          <span class="agree-label">請假與調休約定</span>
+          <span class="agree-val" id="displayLeaveRule">提前一天通知</span>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">
-          <span>服務項目</span>
-          <span class="badge">到府照顧</span>
-        </div>
-        <div class="tags">
-          <span class="tag">餐費</span>
-          <span class="tag">洗小寶衣服</span>
-          <span class="tag">未來副食品</span>
-          <span class="tag">幫小寶洗澡</span>
-          <span class="tag">每日聯絡簿</span>
-          <span class="tag">大月齡活動安排</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>雙方約定守則</span>
-          <span class="badge">5 項</span>
-        </div>
-        <div class="rule-item">
-          <div class="rule-num">1</div>
-          <div>到府後會更換衣服</div>
-        </div>
-        <div class="rule-item">
-          <div class="rule-num">2</div>
-          <div>家中可安裝監視器</div>
-        </div>
-        <div class="rule-item">
-          <div class="rule-num">3</div>
-          <div>不會給小孩看 3C 產品</div>
-        </div>
-        <div class="rule-item">
-          <div class="rule-num">4</div>
-          <div>特休：2027/09/01 起算，滿半年 3 天、滿一年 7 天（分段結算不自動累加）</div>
-        </div>
-        <div class="rule-item">
-          <div class="rule-num">5</div>
-          <div>有良民證；除泌乳師與月嫂外之相關證照皆有</div>
+        <div class="card-title">編輯約定內容</div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">月薪金額（元）</div>
+            <input type="number" id="inputSalary" />
+          </div>
+          <div>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">托育時間</div>
+            <input type="text" id="inputSchedule" />
+          </div>
+          <div>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">保姆稱呼</div>
+            <input type="text" id="inputNanny" />
+          </div>
+          <div>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">發薪日</div>
+            <input type="text" id="inputPayday" />
+          </div>
+          <div>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">請假約定說明</div>
+            <input type="text" id="inputLeaveRule" />
+          </div>
+          <button class="pill-btn" style="padding:11px; width:100%; margin-top:4px;" onclick="saveAgreement()">儲存約定</button>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
 
-  <nav>
-    <button class="active" data-tab="tab-log">
-      <span class="nav-icon">📖</span>
-      <span>聯絡簿</span>
+  <!-- Bottom Nav -->
+  <div class="bottom-nav">
+    <button class="nav-btn active" id="nav-daily" onclick="switchTab('daily')">
+      <span class="nav-icon">📒</span>
+      <span>日常</span>
     </button>
-    <button data-tab="tab-leave">
-      <span class="nav-icon">🗓️</span>
-      <span>特休假</span>
-    </button>
-    <button data-tab="tab-info">
+    <button class="nav-btn" id="nav-agree" onclick="switchTab('agree')">
       <span class="nav-icon">📄</span>
       <span>約定</span>
     </button>
-  </nav>
+  </div>
+
+  <!-- Quick Record Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="margin:0; font-size:16px;" id="modalTitle">新增記錄</h3>
+        <button onclick="closeModal()" style="border:1px solid var(--line); background:#FAF9F7; border-radius:8px; width:30px; height:30px; cursor:pointer; font-size:16px; color:var(--muted);">×</button>
+      </div>
+      <div class="chip-row" id="modalChips"></div>
+      <input type="text" id="modalNote" placeholder="補充說明（選填）…" />
+      <button class="pill-btn" style="width:100%; padding:12px; margin-top:12px; font-size:14px;" onclick="submitLog()">儲存記錄</button>
+    </div>
+  </div>
 
   <script>
-    // Tab switching
-    const navButtons = document.querySelectorAll('nav button');
-    const tabPanels = document.querySelectorAll('.tab-panel');
-    navButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        navButtons.forEach(b => b.classList.remove('active'));
-        tabPanels.forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.tab).classList.add('active');
-      });
-    });
+    const STORAGE_KEY = 'nanny_app_mature_v3';
+    const MOODS = [
+      { id: 'happy', emoji: '😊', label: '精神佳' },
+      { id: 'good', emoji: '🙂', label: '穩定' },
+      { id: 'sleepy', emoji: '😴', label: '想睡' },
+      { id: 'cry', emoji: '😢', label: '哭鬧' },
+      { id: 'fussy', emoji: '😣', label: '不適' }
+    ];
 
-    // Helper: local YYYY-MM-DD
-    function formatDate(d) {
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+    const QUICK_CONFIG = {
+      milk: { title: '喝奶記錄', icon: '🍼', chips: ['120 ml', '150 ml', '180 ml', '210 ml', '親餵'] },
+      diaper: { title: '更換尿布', icon: '🧻', chips: ['尿尿', '便便(正常)', '便便(軟)', '便便(稀)', '尿尿+便便'] },
+      sleep: { title: '小睡記錄', icon: '🌙', chips: ['開始小睡', '起床了', '睡了30分鐘', '睡了1小時', '睡了2小時'] },
+      food: { title: '副食品 / 點心', icon: '🥣', chips: ['全部吃完', '吃一半', '少量進食', '水果點心', '喝水'] },
+      med: { title: '體溫 / 用藥', icon: '🌡️', chips: ['36.5°C', '37.0°C', '37.5°C', '38.0°C 發燒', '已餵藥'] },
+      leave: { title: '請假 / 調休登記', icon: '📅', chips: ['家長請假(半天)', '家長請假(全天)', '保姆請假(全天)', '調休/補班', '國定假日停托'] }
+    };
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      days: {},
+      checklist: [
+        { text: '尿布即將用罄，請協助補充', done: false },
+        { text: '備用衣物 2 套', done: true }
+      ],
+      agreement: {
+        salary: 18000,
+        schedule: '週一至週五 08:30 - 17:30',
+        nanny: '小美保姆',
+        payday: '每月 5 號',
+        leaveRule: '提前一天通知'
+      }
+    };
+
+    const today = new Date();
+    let viewYear = today.getFullYear();
+    let viewMonth = today.getMonth();
+    let selectedDateStr = formatDate(today.getFullYear(), today.getMonth(), today.getDate());
+    let activeModalType = null;
+    let selectedChip = '';
+
+    function formatDate(y, m, d) {
+      return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
     }
 
-    const nowDateObj = new Date();
-    const today = formatDate(nowDateObj);
-    document.getElementById('logDate').value = today;
-    document.getElementById('leaveDate').value = today;
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
 
-    // Calendar & Daily Log State
-    let logs = JSON.parse(localStorage.getItem('nanny_logs') || '[]');
-    let calYear = nowDateObj.getFullYear();
-    let calMonth = nowDateObj.getMonth();
-    let selectedDate = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    function getDayData(dateStr) {
+      if (!state.days[dateStr]) {
+        state.days[dateStr] = { logs: [], mood: '', highlight: '' };
+      }
+      return state.days[dateStr];
+    }
+
+    function renderAll() {
+      const parts = selectedDateStr.split('-');
+      document.getElementById('selectedDateBadge').textContent = `${Number(parts[1])}/${Number(parts[2])}`;
+      renderCalendar();
+      renderMood();
+      renderLogs();
+      renderHighlight();
+      renderChecklist();
+      renderAgreement();
+      renderLeaveSummary();
+    }
 
     function renderCalendar() {
-      const calTitle = document.getElementById('calTitle');
-      const calDays = document.getElementById('calDays');
-      const calSelectedText = document.getElementById('calSelectedText');
-
-      calTitle.textContent = `${calYear}年 ${calMonth + 1}月`;
-      calSelectedText.textContent = selectedDate ? `已選：${selectedDate}` : '目前顯示：全部日期';
-
-      const firstDayOfWeek = new Date(calYear, calMonth, 1).getDay();
-      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-      const logDatesSet = new Set(logs.map(l => l.date));
-
-      let html = '';
-      for (let i = 0; i < firstDayOfWeek; i++) {
-        html += '<div class="cal-day empty"></div>';
+      document.getElementById('calTitle').textContent = `${viewYear}年 ${viewMonth + 1}月`;
+      const grid = document.getElementById('calGrid');
+      grid.innerHTML = '';
+      ['日','一','二','三','四','五','六'].forEach(w => {
+        const el = document.createElement('div');
+        el.className = 'cal-weekday';
+        el.textContent = w;
+        grid.appendChild(el);
+      });
+      const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-day empty';
+        grid.appendChild(empty);
       }
+      const todayStr = formatDate(today.getFullYear(), today.getMonth(), today.getDate());
       for (let d = 1; d <= daysInMonth; d++) {
-        const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const isToday = dateStr === today;
-        const isSelected = dateStr === selectedDate;
-        const hasLog = logDatesSet.has(dateStr);
-        const classes = ['cal-day'];
-        if (isToday) classes.push('today');
-        if (isSelected) classes.push('selected');
-
-        html += `
-          <button type="button" class="${classes.join(' ')}" data-date="${dateStr}">
-            <span>${d}</span>
-            ${hasLog ? '<span class="cal-dot"></span>' : ''}
-          </button>
-        `;
-      }
-      calDays.innerHTML = html;
-
-      calDays.querySelectorAll('.cal-day[data-date]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          selectedDate = btn.dataset.date;
-          document.getElementById('logDate').value = selectedDate;
-          renderCalendar();
-          renderLogs();
-        });
-      });
-    }
-
-    document.getElementById('calPrev').addEventListener('click', () => {
-      calMonth--;
-      if (calMonth < 0) {
-        calMonth = 11;
-        calYear--;
-      }
-      renderCalendar();
-    });
-
-    document.getElementById('calNext').addEventListener('click', () => {
-      calMonth++;
-      if (calMonth > 11) {
-        calMonth = 0;
-        calYear++;
-      }
-      renderCalendar();
-    });
-
-    document.getElementById('calTodayBtn').addEventListener('click', () => {
-      calYear = nowDateObj.getFullYear();
-      calMonth = nowDateObj.getMonth();
-      selectedDate = today;
-      document.getElementById('logDate').value = today;
-      renderCalendar();
-      renderLogs();
-    });
-
-    document.getElementById('calShowAllBtn').addEventListener('click', () => {
-      selectedDate = null;
-      renderCalendar();
-      renderLogs();
-    });
-
-    // Photo compression
-    let pendingPhotos = [];
-    function compressImage(file, maxWidth = 800, quality = 0.7) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            let width = img.width;
-            let height = img.height;
-            if (width > maxWidth) {
-              height = Math.round((height * maxWidth) / width);
-              width = maxWidth;
-            }
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.src = e.target.result;
+        const dStr = formatDate(viewYear, viewMonth, d);
+        const cell = document.createElement('div');
+        cell.className = 'cal-day';
+        if (dStr === todayStr) cell.classList.add('today');
+        if (dStr === selectedDateStr) cell.classList.add('selected');
+        cell.innerHTML = `<span>${d}</span>`;
+        const dots = document.createElement('div');
+        dots.className = 'cal-dots';
+        const data = state.days[dStr];
+        if (data && data.logs && data.logs.length > 0) {
+          const hasNormal = data.logs.some(l => l.type !== 'med' && l.type !== 'leave');
+          const hasMed = data.logs.some(l => l.type === 'med');
+          const hasLeave = data.logs.some(l => l.type === 'leave');
+          if (hasNormal) dots.innerHTML += `<span class="dot dot-log"></span>`;
+          if (hasMed) dots.innerHTML += `<span class="dot dot-med"></span>`;
+          if (hasLeave) dots.innerHTML += `<span class="dot dot-leave"></span>`;
+        }
+        cell.appendChild(dots);
+        cell.onclick = () => {
+          selectedDateStr = dStr;
+          renderAll();
         };
-        reader.readAsDataURL(file);
+        grid.appendChild(cell);
+      }
+    }
+
+    function changeMonth(delta) {
+      viewMonth += delta;
+      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      renderCalendar();
+      renderLeaveSummary();
+    }
+
+    function renderMood() {
+      const row = document.getElementById('moodRow');
+      const current = getDayData(selectedDateStr).mood;
+      row.innerHTML = '';
+      MOODS.forEach(m => {
+        const btn = document.createElement('button');
+        btn.className = 'mood-btn' + (current === m.id ? ' active' : '');
+        btn.innerHTML = `<span class="emoji">${m.emoji}</span><span>${m.label}</span>`;
+        btn.onclick = () => {
+          getDayData(selectedDateStr).mood = m.id;
+          saveState();
+          renderMood();
+          showToast(`狀態已標記為「${m.label}」`);
+        };
+        row.appendChild(btn);
       });
     }
 
-    document.getElementById('logPhotos').addEventListener('change', async (e) => {
-      const files = Array.from(e.target.files);
-      pendingPhotos = [];
-      const preview = document.getElementById('photoPreview');
-      preview.innerHTML = '';
-      for (const file of files) {
-        const dataUrl = await compressImage(file);
-        pendingPhotos.push(dataUrl);
-        const img = document.createElement('img');
-        img.src = dataUrl;
-        preview.appendChild(img);
-      }
-    });
-
-    // Daily Log Render
     function renderLogs() {
       const list = document.getElementById('logList');
-      const titleEl = document.getElementById('logListTitle');
-      const filtered = selectedDate
-        ? logs.map((item, idx) => ({ item, idx })).filter(x => x.item.date === selectedDate)
-        : logs.map((item, idx) => ({ item, idx }));
-
-      titleEl.textContent = selectedDate ? `${selectedDate} 紀錄` : '歷史紀錄與照片';
-      document.getElementById('logCount').textContent = `${filtered.length} 筆`;
-
-      if (filtered.length === 0) {
-        list.innerHTML = selectedDate
-          ? `<p style="font-size: 13px; color: var(--muted);">這一天（${selectedDate}）目前尚無紀錄，可以在上方表單直接新增。</p>`
-          : '<p style="font-size: 13px; color: var(--muted);">目前尚無紀錄，新增後將顯示於此。</p>';
+      const logs = getDayData(selectedDateStr).logs;
+      document.getElementById('logCount').textContent = `${logs.length} 筆`;
+      if (logs.length === 0) {
+        list.innerHTML = `<div class="empty-state">今日尚無記錄</div>`;
         return;
       }
-
-      list.innerHTML = filtered.map(({ item, idx }) => `
-        <div class="log-entry">
-          <div class="log-header">
-            <span>${item.date} ${item.temp ? `・${item.temp}°C` : ''}</span>
-            <button class="btn-outline" onclick="deleteLog(${idx})">刪除</button>
+      list.innerHTML = '';
+      logs.forEach((l, idx) => {
+        const item = document.createElement('div');
+        item.className = 'log-item' + (l.type === 'leave' ? ' is-leave' : '');
+        item.innerHTML = `
+          <div class="log-left">
+            <span class="log-time">${l.time}</span>
+            <span class="log-icon">${l.icon}</span>
+            <span class="log-text">${l.text}</span>
           </div>
-          ${item.meal ? `<div class="log-meta"><strong>飲食：</strong>${item.meal}</div>` : ''}
-          ${item.sleep ? `<div class="log-meta"><strong>作息：</strong>${item.sleep}</div>` : ''}
-          ${item.bath ? `<div class="log-meta"><strong>備註：</strong>${item.bath}</div>` : ''}
-          ${item.photos && item.photos.length > 0 ? `
-            <div class="log-photos">
-              ${item.photos.map(src => `<img src="${src}" alt="寶寶紀錄照片" />`).join('')}
-            </div>
-          ` : ''}
-        </div>
-      `).join('');
-    }
-
-    window.deleteLog = function(idx) {
-      logs.splice(idx, 1);
-      localStorage.setItem('nanny_logs', JSON.stringify(logs));
-      renderCalendar();
-      renderLogs();
-    };
-
-    document.getElementById('logForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const targetDate = document.getElementById('logDate').value;
-      try {
-        logs.unshift({
-          date: targetDate,
-          temp: document.getElementById('logTemp').value,
-          meal: document.getElementById('logMeal').value,
-          sleep: document.getElementById('logSleep').value,
-          bath: document.getElementById('logBath').value,
-          photos: pendingPhotos
-        });
-        logs.sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : 0));
-        localStorage.setItem('nanny_logs', JSON.stringify(logs));
-        e.target.reset();
-        pendingPhotos = [];
-        document.getElementById('photoPreview').innerHTML = '';
-        document.getElementById('logDate').value = targetDate;
-        selectedDate = targetDate;
-        renderCalendar();
-        renderLogs();
-      } catch (err) {
-        logs.shift();
-        alert('手機瀏覽器儲存空間已滿！請先將舊紀錄「列印 / 存 PDF」後再刪除幾筆舊照片。');
-      }
-    });
-
-    // Leave Storage & Tenure (Default 0 days before 2027-09-01)
-    const startDate = new Date('2027-09-01T00:00:00');
-    const now = new Date();
-    const diffDays = Math.ceil((startDate - now) / (1000 * 60 * 60 * 24));
-    const tenureStatus = document.getElementById('tenureStatus');
-    let autoTier = '0';
-
-    if (now < startDate) {
-      tenureStatus.textContent = `尚未到職（預計 2027/09/01 起算，距離現在約 ${diffDays} 天），目前特休天數為 0 天。`;
-      autoTier = '0';
-    } else if (now >= new Date('2028-09-01T00:00:00')) {
-      tenureStatus.textContent = `已於 2027/09/01 到職，目前進入「滿一年」階段（重新計算 7 天，前一階段不累加）。`;
-      autoTier = '7';
-    } else if (now >= new Date('2028-03-01T00:00:00')) {
-      tenureStatus.textContent = `已於 2027/09/01 到職，目前進入「滿半年」階段（享有 3 天，2028/08/31 到期結算）。`;
-      autoTier = '3';
-    } else {
-      tenureStatus.textContent = `已於 2027/09/01 到職，未滿半年特休為 0 天（2028/03/01 起享有 3 天）。`;
-      autoTier = '0';
-    }
-
-    let leaves = JSON.parse(localStorage.getItem('nanny_leaves') || '[]');
-    const leaveTier = document.getElementById('leaveTier');
-    leaveTier.value = localStorage.getItem('nanny_leave_tier_v3') || autoTier;
-
-    function renderLeaves() {
-      const totalAllowed = parseFloat(leaveTier.value);
-      const used = leaves.reduce((sum, l) => sum + parseFloat(l.days), 0);
-      const remain = Math.max(0, totalAllowed - used);
-      document.getElementById('usedLeaveDays').textContent = used;
-      document.getElementById('remainLeaveDays').textContent = remain;
-      document.getElementById('leaveBadge').textContent = `本階段 ${totalAllowed} 天`;
-
-      const list = document.getElementById('leaveList');
-      list.innerHTML = leaves.map((item, idx) => `
-        <div class="list-item">
-          <div>
-            <strong>${item.date}</strong>（${item.days} 天）
-            <div style="font-size:12px;color:var(--muted);">${item.note || '特休'}</div>
-          </div>
-          <button class="btn-outline" onclick="deleteLeave(${idx})">移除</button>
-        </div>
-      `).join('');
-    }
-    window.deleteLeave = function(idx) {
-      leaves.splice(idx, 1);
-      localStorage.setItem('nanny_leaves', JSON.stringify(leaves));
-      renderLeaves();
-    };
-    leaveTier.addEventListener('change', () => {
-      localStorage.setItem('nanny_leave_tier_v3', leaveTier.value);
-      renderLeaves();
-    });
-    document.getElementById('leaveForm').addEventListener('submit', e => {
-      e.preventDefault();
-      leaves.unshift({
-        date: document.getElementById('leaveDate').value,
-        days: document.getElementById('leaveDays').value,
-        note: document.getElementById('leaveNote').value
+          <button class="del-btn" onclick="deleteLog(${idx})">×</button>
+        `;
+        list.appendChild(item);
       });
-      localStorage.setItem('nanny_leaves', JSON.stringify(leaves));
-      e.target.reset();
-      document.getElementById('leaveDate').value = today;
-      document.getElementById('leaveDays').value = '1';
-      renderLeaves();
-    });
+    }
 
-    // Init
-    renderCalendar();
-    renderLogs();
-    renderLeaves();
+    function deleteLog(idx) {
+      getDayData(selectedDateStr).logs.splice(idx, 1);
+      saveState();
+      renderLogs();
+      renderCalendar();
+      renderLeaveSummary();
+    }
+
+    function renderHighlight() {
+      document.getElementById('highlightInput').value = getDayData(selectedDateStr).highlight || '';
+    }
+
+    function saveHighlight() {
+      getDayData(selectedDateStr).highlight = document.getElementById('highlightInput').value;
+      saveState();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist');
+      container.innerHTML = '';
+      state.checklist.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'checklist-item';
+        row.innerHTML = `
+          <label class="checklist-label">
+            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCheck(${idx})" />
+            <span class="${item.done ? 'done-text' : ''}">${item.text}</span>
+          </label>
+          <button class="del-btn" onclick="removeCheck(${idx})">×</button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function toggleCheck(idx) {
+      state.checklist[idx].done = !state.checklist[idx].done;
+      saveState();
+      renderChecklist();
+    }
+
+    function removeCheck(idx) {
+      state.checklist.splice(idx, 1);
+      saveState();
+      renderChecklist();
+    }
+
+    function addCheckItem() {
+      const input = document.getElementById('newCheckItem');
+      const val = input.value.trim();
+      if (!val) return;
+      state.checklist.push({ text: val, done: false });
+      input.value = '';
+      saveState();
+      renderChecklist();
+      showToast('已新增提醒項目');
+    }
+
+    function openModal(type) {
+      activeModalType = type;
+      const cfg = QUICK_CONFIG[type];
+      document.getElementById('modalTitle').textContent = cfg.title;
+      document.getElementById('modalNote').value = '';
+      const chipsDiv = document.getElementById('modalChips');
+      chipsDiv.innerHTML = '';
+      selectedChip = cfg.chips[0];
+      cfg.chips.forEach((c, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (i === 0 ? ' selected' : '');
+        btn.textContent = c;
+        btn.onclick = () => {
+          document.querySelectorAll('#modalChips .chip').forEach(el => el.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedChip = c;
+        };
+        chipsDiv.appendChild(btn);
+      });
+      document.getElementById('modalBackdrop').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('show');
+    }
+
+    function submitLog() {
+      const cfg = QUICK_CONFIG[activeModalType];
+      const note = document.getElementById('modalNote').value.trim();
+      const now = new Date();
+      const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const text = note ? `${selectedChip}（${note}）` : selectedChip;
+      getDayData(selectedDateStr).logs.unshift({
+        type: activeModalType,
+        icon: cfg.icon,
+        time,
+        text
+      });
+      saveState();
+      closeModal();
+      renderLogs();
+      renderCalendar();
+      renderLeaveSummary();
+      showToast(activeModalType === 'leave' ? '已登記請假 / 調休' : '已儲存記錄');
+    }
+
+    function renderLeaveSummary() {
+      const prefix = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-`;
+      document.getElementById('leaveMonthLabel').textContent = `${viewMonth + 1}月`;
+      let parentCount = 0, nannyCount = 0, otherCount = 0;
+      const items = [];
+      Object.keys(state.days).sort().reverse().forEach(dStr => {
+        if (!dStr.startsWith(prefix)) return;
+        const logs = state.days[dStr].logs || [];
+        logs.forEach(l => {
+          if (l.type === 'leave') {
+            if (l.text.includes('家長請假')) parentCount++;
+            else if (l.text.includes('保姆請假')) nannyCount++;
+            else otherCount++;
+            items.push({ date: dStr.slice(5).replace('-', '/'), text: l.text });
+          }
+        });
+      });
+      document.getElementById('statParentLeave').textContent = parentCount;
+      document.getElementById('statNannyLeave').textContent = nannyCount;
+      document.getElementById('statOtherLeave').textContent = otherCount;
+      const list = document.getElementById('leaveHistoryList');
+      if (items.length === 0) {
+        list.innerHTML = `<div class="empty-state">本月目前無請假或調休紀錄</div>`;
+      } else {
+        list.innerHTML = items.map(it => `
+          <div class="log-item is-leave">
+            <div class="log-left">
+              <span class="log-time">${it.date}</span>
+              <span class="log-icon">📅</span>
+              <span class="log-text">${it.text}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderAgreement() {
+      const a = state.agreement;
+      document.getElementById('displaySalary').textContent = `$${Number(a.salary).toLocaleString()}`;
+      document.getElementById('displaySchedule').textContent = a.schedule;
+      document.getElementById('displayNanny').textContent = a.nanny;
+      document.getElementById('displayPayday').textContent = a.payday;
+      document.getElementById('displayLeaveRule').textContent = a.leaveRule || '提前一天通知';
+      document.getElementById('inputSalary').value = a.salary;
+      document.getElementById('inputSchedule').value = a.schedule;
+      document.getElementById('inputNanny').value = a.nanny;
+      document.getElementById('inputPayday').value = a.payday;
+      document.getElementById('inputLeaveRule').value = a.leaveRule || '';
+    }
+
+    function saveAgreement() {
+      state.agreement.salary = Number(document.getElementById('inputSalary').value) || 0;
+      state.agreement.schedule = document.getElementById('inputSchedule').value.trim() || '-';
+      state.agreement.nanny = document.getElementById('inputNanny').value.trim() || '-';
+      state.agreement.payday = document.getElementById('inputPayday').value.trim() || '-';
+      state.agreement.leaveRule = document.getElementById('inputLeaveRule').value.trim() || '-';
+      saveState();
+      renderAgreement();
+      showToast('約定內容已更新');
+    }
+
+    function switchTab(tab) {
+      document.getElementById('tab-daily').classList.toggle('hidden', tab !== 'daily');
+      document.getElementById('tab-agree').classList.toggle('hidden', tab !== 'agree');
+      document.getElementById('nav-daily').classList.toggle('active', tab === 'daily');
+      document.getElementById('nav-agree').classList.toggle('active', tab === 'agree');
+      if (tab === 'agree') renderLeaveSummary();
+    }
+
+    renderAll();
   </script>
 </body>
 </html>

@@ -5,18 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="保母協作本" />
-  <title>到府保母協作與帳務管理</title>
+  <meta name="apple-mobile-web-app-title" content="小寶育兒本" />
+  <title>小寶到府保母協作本</title>
   <style>
     :root {
-      --bg: #f4f4f5;
-      --card: #ffffff;
-      --text: #18181b;
-      --muted: #71717a;
-      --border: #e4e4e7;
-      --accent: #3f3f46;
-      --accent-soft: #f4f4f5;
-      --radius: 14px;
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --text: #3A322C;
+      --muted: #8E8278;
+      --border: #EDE7DF;
+      --accent: #8C735B;
+      --accent-dark: #6E5844;
+      --accent-soft: #F3EFEA;
+      --pill-bg: #F5F1EC;
+      --shadow: 0 4px 16px rgba(58, 50, 44, 0.04);
+      --radius: 18px;
     }
 
     * {
@@ -27,26 +30,38 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Hiragino Sans", sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 84px;
+      line-height: 1.55;
+      padding-bottom: 92px;
     }
 
+    /* Header */
     header {
-      background: var(--card);
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 16px 20px;
+      padding: 18px 20px 14px;
       position: sticky;
       top: 0;
       z-index: 10;
     }
 
+    .header-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
     header h1 {
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--text);
     }
 
     header p {
@@ -55,33 +70,115 @@
       margin-top: 2px;
     }
 
+    .status-dot {
+      font-size: 11px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
     .container {
       max-width: 600px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 18px 16px;
     }
 
     .tab-panel {
       display: none;
+      animation: fadeIn 0.2s ease;
     }
 
     .tab-panel.active {
       display: block;
     }
 
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Summary Card */
+    .hero-card {
+      background: linear-gradient(135deg, #8C735B 0%, #A68D75 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(140, 115, 91, 0.22);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .hero-label {
+      font-size: 12px;
+      opacity: 0.88;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-badge {
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .hero-amount {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .hero-amount span {
+      font-size: 14px;
+      font-weight: 400;
+      opacity: 0.88;
+      margin-left: 4px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .hero-sub-label {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .hero-sub-val {
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Regular Cards */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 18px;
       margin-bottom: 14px;
+      box-shadow: var(--shadow);
     }
 
     .card-title {
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 15px;
+      font-weight: 700;
       color: var(--text);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -90,23 +187,22 @@
 
     .badge {
       font-size: 11px;
-      font-weight: 500;
+      font-weight: 600;
       background: var(--accent-soft);
-      color: var(--accent);
-      padding: 3px 8px;
+      color: var(--accent-dark);
+      padding: 3px 10px;
       border-radius: 999px;
-      border: 1px solid var(--border);
       white-space: nowrap;
     }
 
     .notice {
       font-size: 12px;
-      color: var(--muted);
-      background: var(--bg);
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      line-height: 1.5;
     }
 
     .grid-2 {
@@ -116,9 +212,10 @@
     }
 
     .stat-box {
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 12px;
+      background: var(--pill-bg);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
     }
 
     .stat-label {
@@ -127,17 +224,24 @@
     }
 
     .stat-value {
-      font-size: 20px;
-      font-weight: 600;
+      font-size: 24px;
+      font-weight: 700;
       margin-top: 4px;
       color: var(--text);
+    }
+
+    .stat-unit {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 2px;
     }
 
     .list-item {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      padding: 10px 0;
+      align-items: center;
+      padding: 11px 0;
       border-bottom: 1px solid var(--border);
       font-size: 14px;
     }
@@ -152,7 +256,8 @@
     }
 
     .list-item .value {
-      font-weight: 500;
+      font-weight: 600;
+      color: var(--text);
       text-align: right;
     }
 
@@ -164,17 +269,18 @@
 
     .tag {
       font-size: 13px;
-      background: var(--bg);
+      font-weight: 500;
+      background: var(--pill-bg);
       color: var(--text);
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
     }
 
     .rule-item {
       display: flex;
-      gap: 10px;
-      padding: 9px 0;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
       border-bottom: 1px solid var(--border);
       font-size: 14px;
     }
@@ -185,17 +291,50 @@
     }
 
     .rule-num {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
       font-size: 12px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       margin-top: 1px;
+    }
+
+    /* Quick Links Placeholder */
+    .quick-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .quick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+
+    .quick-btn span {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 400;
     }
 
     /* Form styles */
@@ -206,55 +345,68 @@
     label {
       display: block;
       font-size: 12px;
+      font-weight: 600;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     input, textarea, select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 12px;
       font-size: 14px;
-      background: #fff;
+      background: #FAF8F5;
       color: var(--text);
       font-family: inherit;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #FFFFFF;
     }
 
     textarea {
       resize: vertical;
-      min-height: 70px;
+      min-height: 76px;
     }
 
     button.btn {
       width: 100%;
-      padding: 12px;
+      padding: 13px;
       background: var(--accent);
-      color: #fff;
+      color: #FFFFFF;
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
+      letter-spacing: 0.4px;
       cursor: pointer;
     }
 
+    button.btn:active {
+      background: var(--accent-dark);
+    }
+
     button.btn-secondary {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: none;
+      padding: 7px 12px;
+      border-radius: 10px;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
     }
 
     button.btn-outline {
       background: transparent;
-      color: var(--text);
+      color: var(--muted);
       border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
       font-size: 12px;
       cursor: pointer;
     }
@@ -263,23 +415,23 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .photo-preview-grid img {
       width: 100%;
       aspect-ratio: 1 / 1;
       object-fit: cover;
-      border-radius: 8px;
+      border-radius: 10px;
       border: 1px solid var(--border);
     }
 
     .log-entry {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 14px;
       margin-top: 10px;
-      background: #fafafa;
+      background: #FCFBF9;
       font-size: 13px;
       break-inside: avoid;
       page-break-inside: avoid;
@@ -289,13 +441,18 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 6px;
+      color: var(--text);
     }
 
     .log-meta {
       color: var(--muted);
       margin-bottom: 4px;
+    }
+
+    .log-meta strong {
+      color: var(--text);
     }
 
     .log-photos {
@@ -309,8 +466,37 @@
       width: 100%;
       aspect-ratio: 1 / 1;
       object-fit: cover;
-      border-radius: 6px;
+      border-radius: 8px;
       border: 1px solid var(--border);
+    }
+
+    /* Tenure Stage Row */
+    .stage-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--pill-bg);
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .stage-row:last-child {
+      margin-bottom: 0;
+    }
+    .stage-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .stage-date {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .stage-days {
+      font-weight: 700;
+      color: var(--accent-dark);
+      white-space: nowrap;
     }
 
     /* Bottom Navigation */
@@ -319,48 +505,53 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 8px 0 env(safe-area-inset-bottom, 10px);
+      padding: 10px 0 env(safe-area-inset-bottom, 12px);
       z-index: 20;
     }
 
     nav button {
       background: none;
       border: none;
-      font-size: 12px;
+      font-size: 11px;
+      font-weight: 500;
       color: var(--muted);
-      padding: 6px 16px;
+      padding: 4px 20px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
     }
 
     nav button.active {
-      color: var(--text);
-      font-weight: 600;
+      color: var(--accent-dark);
+      font-weight: 700;
     }
 
     .nav-icon {
-      font-size: 18px;
+      font-size: 20px;
+      line-height: 1;
     }
 
-    /* 列印專用樣式 (Print / Save as PDF) */
+    /* 列印專用樣式 */
     @media print {
       body {
         background: #fff;
         padding-bottom: 0;
       }
-      nav, .no-print, .btn-outline, header p {
+      nav, .no-print, .btn-outline, header p, .status-dot {
         display: none !important;
       }
       header {
         position: static;
-        border-bottom: 2px solid #18181b;
+        background: #fff;
+        border-bottom: 2px solid #3A322C;
         padding: 10px 0 14px;
       }
       .container {
@@ -369,6 +560,7 @@
       }
       .card {
         border: none;
+        box-shadow: none;
         padding: 0;
         margin-top: 16px;
       }
@@ -377,52 +569,57 @@
         border: 1px solid #d4d4d8;
         margin-bottom: 12px;
       }
-      .log-photos {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-      }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>到府保母協作本</h1>
-    <p>2027/09/01 起算・薪資結構・私密聯絡簿</p>
+    <div class="header-inner">
+      <div>
+        <h1>小寶到府保母協作本</h1>
+        <p>2027/09/01 起算・合約條款・每日聯絡簿</p>
+      </div>
+      <div class="status-dot">準備中</div>
+    </div>
   </header>
 
   <main class="container">
-    <!-- Tab 1: 合約與薪資總覽 -->
+    <!-- Tab 1: 總覽 -->
     <section id="tab-overview" class="tab-panel active">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div class="hero-label">每月總費用（含三節與年終）</div>
+          <div class="hero-badge">已付訂金 $15,000</div>
+        </div>
+        <div class="hero-amount">$60,000<span>/ 月</span></div>
+        <div class="hero-grid">
+          <div>
+            <div class="hero-sub-label">政府補助申報（月薪）</div>
+            <div class="hero-sub-val">$45,000</div>
+          </div>
+          <div>
+            <div class="hero-sub-label">三節與年終分攤</div>
+            <div class="hero-sub-val">$15,000</div>
+          </div>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-title">
-          <span>薪資與補助結構</span>
-          <span class="badge">含三節年終</span>
-        </div>
-        <div class="grid-2" style="margin-bottom: 12px;">
-          <div class="stat-box">
-            <div class="stat-label">每月總費用</div>
-            <div class="stat-value">$60,000</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">已預付訂金</div>
-            <div class="stat-value">$15,000</div>
-          </div>
+          <span>薪資與到職明細</span>
+          <span class="badge">2027/09/01 起算</span>
         </div>
         <div class="list-item">
           <span class="label">預計上工日期</span>
           <span class="value">2027 / 09 / 01</span>
         </div>
         <div class="list-item">
-          <span class="label">政府補助申報金額（月薪）</span>
-          <span class="value">$45,000 / 月</span>
+          <span class="label">目前可用特休</span>
+          <span class="value">0 天</span>
         </div>
         <div class="list-item">
-          <span class="label">其餘名目（三節與年終）</span>
-          <span class="value">$15,000 / 月</span>
-        </div>
-        <div class="list-item">
-          <span class="label">首月尾款參考（扣預付）</span>
+          <span class="label">首月尾款參考（扣預付訂金）</span>
           <span class="value">$45,000</span>
         </div>
       </div>
@@ -461,7 +658,7 @@
         </div>
         <div class="rule-item">
           <div class="rule-num">4</div>
-          <div>特休制度：自 2027/09/01 起算，滿半年 3 天、滿一年 7 天</div>
+          <div>特休制度：自 2027/09/01 起算，滿半年 3 天、滿一年 7 天（分段結算，未休完不自動累加）</div>
         </div>
         <div class="rule-item">
           <div class="rule-num">5</div>
@@ -472,13 +669,24 @@
 
     <!-- Tab 2: 每日聯絡簿 -->
     <section id="tab-log" class="tab-panel">
+      <div class="quick-links no-print">
+        <a class="quick-btn" href="javascript:void(0)" onclick="alert('之後建好 Google 表單後，把連結給我就會幫你接上這顆按鈕！')">
+          <div>📝 保母填寫表單</div>
+          <span>待綁定 Google 表單</span>
+        </a>
+        <a class="quick-btn" href="javascript:void(0)" onclick="alert('之後建好 Google 試算表後，把連結給我就會幫你接上這顆按鈕！')">
+          <div>👨‍👩‍👧 爸媽雲端紀錄</div>
+          <span>待綁定私人試算表</span>
+        </a>
+      </div>
+
       <div class="card no-print">
         <div class="card-title">
-          <span>新增寶寶聯絡簿</span>
-          <span class="badge">🔒 僅存本機不公開</span>
+          <span>本機測試聯絡簿</span>
+          <span class="badge">僅存本機不公開</span>
         </div>
         <div class="notice">
-          照片與紀錄僅儲存在您目前這台裝置的瀏覽器中，不會上傳到 GitHub 或公開網路，別人完全看不到。建議定期使用下方「列印 / 存成 PDF」備份保存。
+          這裡新增的照片與文字只會存在你目前的手機裡，不會公開到網路。未來接上 Google 表單後，保母上傳的照片就能同步給你們夫妻查看。
         </div>
         <form id="logForm">
           <div class="grid-2">
@@ -504,7 +712,7 @@
             <textarea id="logBath" placeholder="例：已完成洗澡、小寶衣物已清洗；下午玩黑白卡 15 分鐘"></textarea>
           </div>
           <div class="form-group">
-            <label for="logPhotos">上傳小朋友照片（可複選，自動壓縮省空間）</label>
+            <label for="logPhotos">上傳小朋友照片（可複選）</label>
             <input type="file" id="logPhotos" accept="image/*" multiple />
             <div id="photoPreview" class="photo-preview-grid"></div>
           </div>
@@ -515,7 +723,7 @@
       <div class="card">
         <div class="card-title">
           <span>歷史紀錄與照片 <span id="logCount" class="badge" style="margin-left:6px;">0 筆</span></span>
-          <button type="button" class="btn-secondary no-print" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+          <button type="button" class="btn-secondary no-print" onclick="window.print()">列印 / 存 PDF</button>
         </div>
         <div id="logList">
           <p style="font-size: 13px; color: var(--muted);">目前尚無紀錄，新增後將顯示於此。</p>
@@ -523,35 +731,38 @@
       </div>
     </section>
 
-    <!-- Tab 3: 特休與帳務 -->
+    <!-- Tab 3: 特休假 -->
     <section id="tab-leave" class="tab-panel">
       <div class="card">
         <div class="card-title">
           <span>特休假額度管理</span>
-          <span class="badge">2027/09/01 起算</span>
+          <span class="badge" id="leaveBadge">目前 0 天</span>
         </div>
         <div class="notice" id="tenureStatus">
-          計算年資中...
+          預計 2027/09/01 起算特休，目前可休天數為 0 天。
         </div>
+
+        <div class="grid-2" style="margin-bottom: 14px;">
+          <div class="stat-box">
+            <div class="stat-label">本階段已休</div>
+            <div class="stat-value"><span id="usedLeaveDays">0</span><span class="stat-unit">天</span></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">本階段剩餘</div>
+            <div class="stat-value"><span id="remainLeaveDays">0</span><span class="stat-unit">天</span></div>
+          </div>
+        </div>
+
         <div class="form-group">
-          <label for="leaveTier">特休額度（可依實際狀況手動調整）</label>
+          <label for="leaveTier">目前檢視階段（分段獨立計算，不累加）</label>
           <select id="leaveTier">
-            <option value="0">未滿半年（0 天特休）</option>
-            <option value="3">滿半年（2028/03/01 起・3 天特休）</option>
-            <option value="7">滿一年（2028/09/01 起・7 天特休）</option>
+            <option value="0" selected>尚未開始 / 未滿半年（0 天）</option>
+            <option value="3">滿半年（2028/03/01～08/31・3 天）</option>
+            <option value="7">滿一年（2028/09/01～2029/08/31・7 天）</option>
           </select>
         </div>
-        <div class="grid-2" style="margin-bottom: 12px;">
-          <div class="stat-box">
-            <div class="stat-label">已休天數</div>
-            <div class="stat-value" id="usedLeaveDays">0</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">剩餘天數</div>
-            <div class="stat-value" id="remainLeaveDays">0</div>
-          </div>
-        </div>
-        <form id="leaveForm">
+
+        <form id="leaveForm" style="margin-top: 12px;">
           <div class="grid-2">
             <div class="form-group">
               <label for="leaveDate">請假日期</label>
@@ -570,16 +781,47 @@
         </form>
         <div id="leaveList" style="margin-top: 12px;"></div>
       </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>特休分段規則明細</span>
+          <span class="badge">不自動累加</span>
+        </div>
+        <div class="stage-row">
+          <div>
+            <div class="stage-name">未滿半年</div>
+            <div class="stage-date">2027/09/01 ～ 2028/02/29</div>
+          </div>
+          <div class="stage-days">0 天</div>
+        </div>
+        <div class="stage-row">
+          <div>
+            <div class="stage-name">滿半年（到期結算）</div>
+            <div class="stage-date">2028/03/01 ～ 2028/08/31</div>
+          </div>
+          <div class="stage-days">3 天</div>
+        </div>
+        <div class="stage-row">
+          <div>
+            <div class="stage-name">滿一年（重新計算）</div>
+            <div class="stage-date">2028/09/01 ～ 2029/08/31</div>
+          </div>
+          <div class="stage-days">7 天</div>
+        </div>
+        <div style="font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.5;">
+          說明：每階段未休完的天數到期時各自結算（折現或作廢，依雙方合約為準），<strong>不會</strong>自動併入下一階段變 10 天。
+        </div>
+      </div>
     </section>
   </main>
 
   <nav>
     <button class="active" data-tab="tab-overview">
-      <span class="nav-icon">📋</span>
+      <span class="nav-icon">🏠</span>
       <span>總覽</span>
     </button>
     <button data-tab="tab-log">
-      <span class="nav-icon">📝</span>
+      <span class="nav-icon">📖</span>
       <span>聯絡簿</span>
     </button>
     <button data-tab="tab-leave">
@@ -601,12 +843,12 @@
       });
     });
 
-    // Set default date to today
+    // Default date
     const today = new Date().toISOString().split('T')[0];
     document.getElementById('logDate').value = today;
     document.getElementById('leaveDate').value = today;
 
-    // Photo compression helper (keeps localStorage lightweight)
+    // Photo compression
     let pendingPhotos = [];
     function compressImage(file, maxWidth = 800, quality = 0.7) {
       return new Promise((resolve) => {
@@ -697,41 +939,42 @@
         renderLogs();
       } catch (err) {
         logs.shift();
-        alert('手機瀏覽器儲存空間已滿！請先將舊紀錄「列印 / 存成 PDF」後再刪除幾筆舊照片。');
+        alert('手機瀏覽器儲存空間已滿！請先將舊紀錄「列印 / 存 PDF」後再刪除幾筆舊照片。');
       }
     });
 
-    // Leave Storage & Tenure Calculation from 2027-09-01
+    // Leave Storage & Tenure (Default 0 days before 2027-09-01)
     const startDate = new Date('2027-09-01T00:00:00');
     const now = new Date();
-    const diffMs = now - startDate;
-    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    const diffDays = Math.ceil((startDate - now) / (1000 * 60 * 60 * 24));
     const tenureStatus = document.getElementById('tenureStatus');
     let autoTier = '0';
 
     if (now < startDate) {
-      tenureStatus.textContent = `尚未到職（預計 2027/09/01 開始起算，距離現在還有 ${Math.abs(diffDays)} 天）。`;
+      tenureStatus.textContent = `尚未到職（預計 2027/09/01 起算，距離現在約 ${diffDays} 天），目前特休天數為 0 天。`;
       autoTier = '0';
     } else if (now >= new Date('2028-09-01T00:00:00')) {
-      tenureStatus.textContent = `已於 2027/09/01 到職，目前年資已滿一年（享有 7 天特休）。`;
+      tenureStatus.textContent = `已於 2027/09/01 到職，目前進入「滿一年」階段（重新計算 7 天，前一階段不累加）。`;
       autoTier = '7';
     } else if (now >= new Date('2028-03-01T00:00:00')) {
-      tenureStatus.textContent = `已於 2027/09/01 到職，目前年資已滿半年（享有 3 天特休）。`;
+      tenureStatus.textContent = `已於 2027/09/01 到職，目前進入「滿半年」階段（享有 3 天，2028/08/31 到期結算）。`;
       autoTier = '3';
     } else {
-      tenureStatus.textContent = `已於 2027/09/01 到職，目前年資未滿半年（2028/03/01 起享有 3 天特休）。`;
+      tenureStatus.textContent = `已於 2027/09/01 到職，未滿半年特休為 0 天（2028/03/01 起享有 3 天）。`;
       autoTier = '0';
     }
 
     let leaves = JSON.parse(localStorage.getItem('nanny_leaves') || '[]');
     const leaveTier = document.getElementById('leaveTier');
-    leaveTier.value = localStorage.getItem('nanny_leave_tier') || autoTier;
+    leaveTier.value = localStorage.getItem('nanny_leave_tier_v3') || autoTier;
 
     function renderLeaves() {
       const totalAllowed = parseFloat(leaveTier.value);
       const used = leaves.reduce((sum, l) => sum + parseFloat(l.days), 0);
+      const remain = Math.max(0, totalAllowed - used);
       document.getElementById('usedLeaveDays').textContent = used;
-      document.getElementById('remainLeaveDays').textContent = Math.max(0, totalAllowed - used);
+      document.getElementById('remainLeaveDays').textContent = remain;
+      document.getElementById('leaveBadge').textContent = `本階段 ${totalAllowed} 天`;
 
       const list = document.getElementById('leaveList');
       list.innerHTML = leaves.map((item, idx) => `
@@ -750,7 +993,7 @@
       renderLeaves();
     };
     leaveTier.addEventListener('change', () => {
-      localStorage.setItem('nanny_leave_tier', leaveTier.value);
+      localStorage.setItem('nanny_leave_tier_v3', leaveTier.value);
       renderLeaves();
     });
     document.getElementById('leaveForm').addEventListener('submit', e => {

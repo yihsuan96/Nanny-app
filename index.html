@@ -337,6 +337,111 @@
       font-weight: 400;
     }
 
+    /* Calendar Widget */
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .cal-month-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cal-nav-btn {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-day {
+      position: relative;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .cal-day.empty {
+      cursor: default;
+    }
+
+    .cal-day.today {
+      background: var(--pill-bg);
+      font-weight: 700;
+    }
+
+    .cal-day.selected {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .cal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: absolute;
+      bottom: 4px;
+    }
+
+    .cal-day.selected .cal-dot {
+      background: #FFFFFF;
+    }
+
+    .cal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .cal-actions {
+      display: flex;
+      gap: 6px;
+    }
+
     /* Form styles (Fixed iOS Safari date input alignment) */
     .form-group {
       margin-bottom: 12px;
@@ -695,13 +800,34 @@
         </a>
       </div>
 
+      <!-- 互動式月曆（點選日期查看/新增） -->
       <div class="card no-print">
         <div class="card-title">
-          <span>本機測試聯絡簿</span>
-          <span class="badge">僅存本機不公開</span>
+          <span>點選日期查看紀錄</span>
+          <span class="badge">有小圓點＝有紀錄</span>
         </div>
-        <div class="notice">
-          這裡新增的照片與文字只會存在你目前的手機裡，不會公開到網路。未來接上 Google 表單後，保母上傳的照片就能同步給你們夫妻查看。
+        <div class="cal-header">
+          <button type="button" class="cal-nav-btn" id="calPrev" aria-label="上個月">‹</button>
+          <div class="cal-month-title" id="calTitle">2026年 12月</div>
+          <button type="button" class="cal-nav-btn" id="calNext" aria-label="下個月">›</button>
+        </div>
+        <div class="cal-weekdays">
+          <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+        </div>
+        <div class="cal-days" id="calDays"></div>
+        <div class="cal-footer">
+          <div id="calSelectedText">已選日期：--</div>
+          <div class="cal-actions">
+            <button type="button" class="btn-outline" id="calTodayBtn">回到今天</button>
+            <button type="button" class="btn-secondary" id="calShowAllBtn">顯示全部</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <div class="card-title">
+          <span>新增當日紀錄</span>
+          <span class="badge">僅存本機不公開</span>
         </div>
         <form id="logForm">
           <div class="grid-2">
@@ -737,7 +863,7 @@
 
       <div class="card">
         <div class="card-title">
-          <span>歷史紀錄與照片 <span id="logCount" class="badge" style="margin-left:6px;">0 筆</span></span>
+          <span><span id="logListTitle">歷史紀錄與照片</span> <span id="logCount" class="badge" style="margin-left:6px;">0 筆</span></span>
           <button type="button" class="btn-secondary no-print" onclick="window.print()">列印 / 存 PDF</button>
         </div>
         <div id="logList">
@@ -858,10 +984,101 @@
       });
     });
 
-    // Default date
-    const today = new Date().toISOString().split('T')[0];
+    // Helper: local YYYY-MM-DD
+    function formatDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    const nowDateObj = new Date();
+    const today = formatDate(nowDateObj);
     document.getElementById('logDate').value = today;
     document.getElementById('leaveDate').value = today;
+
+    // Calendar & Daily Log State
+    let logs = JSON.parse(localStorage.getItem('nanny_logs') || '[]');
+    let calYear = nowDateObj.getFullYear();
+    let calMonth = nowDateObj.getMonth();
+    let selectedDate = null; // null means show all logs
+
+    function renderCalendar() {
+      const calTitle = document.getElementById('calTitle');
+      const calDays = document.getElementById('calDays');
+      const calSelectedText = document.getElementById('calSelectedText');
+
+      calTitle.textContent = `${calYear}年 ${calMonth + 1}月`;
+      calSelectedText.textContent = selectedDate ? `已選：${selectedDate}` : '目前顯示：全部日期';
+
+      const firstDayOfWeek = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const logDatesSet = new Set(logs.map(l => l.date));
+
+      let html = '';
+      for (let i = 0; i < firstDayOfWeek; i++) {
+        html += '<div class="cal-day empty"></div>';
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const isToday = dateStr === today;
+        const isSelected = dateStr === selectedDate;
+        const hasLog = logDatesSet.has(dateStr);
+        const classes = ['cal-day'];
+        if (isToday) classes.push('today');
+        if (isSelected) classes.push('selected');
+
+        html += `
+          <button type="button" class="${classes.join(' ')}" data-date="${dateStr}">
+            <span>${d}</span>
+            ${hasLog ? '<span class="cal-dot"></span>' : ''}
+          </button>
+        `;
+      }
+      calDays.innerHTML = html;
+
+      calDays.querySelectorAll('.cal-day[data-date]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedDate = btn.dataset.date;
+          document.getElementById('logDate').value = selectedDate;
+          renderCalendar();
+          renderLogs();
+        });
+      });
+    }
+
+    document.getElementById('calPrev').addEventListener('click', () => {
+      calMonth--;
+      if (calMonth < 0) {
+        calMonth = 11;
+        calYear--;
+      }
+      renderCalendar();
+    });
+
+    document.getElementById('calNext').addEventListener('click', () => {
+      calMonth++;
+      if (calMonth > 11) {
+        calMonth = 0;
+        calYear++;
+      }
+      renderCalendar();
+    });
+
+    document.getElementById('calTodayBtn').addEventListener('click', () => {
+      calYear = nowDateObj.getFullYear();
+      calMonth = nowDateObj.getMonth();
+      selectedDate = today;
+      document.getElementById('logDate').value = today;
+      renderCalendar();
+      renderLogs();
+    });
+
+    document.getElementById('calShowAllBtn').addEventListener('click', () => {
+      selectedDate = null;
+      renderCalendar();
+      renderLogs();
+    });
 
     // Photo compression
     let pendingPhotos = [];
@@ -904,16 +1121,25 @@
       }
     });
 
-    // Daily Log Storage
-    let logs = JSON.parse(localStorage.getItem('nanny_logs') || '[]');
+    // Daily Log Render
     function renderLogs() {
       const list = document.getElementById('logList');
-      document.getElementById('logCount').textContent = `${logs.length} 筆`;
-      if (logs.length === 0) {
-        list.innerHTML = '<p style="font-size: 13px; color: var(--muted);">目前尚無紀錄，新增後將顯示於此。</p>';
+      const titleEl = document.getElementById('logListTitle');
+      const filtered = selectedDate
+        ? logs.map((item, idx) => ({ item, idx })).filter(x => x.item.date === selectedDate)
+        : logs.map((item, idx) => ({ item, idx }));
+
+      titleEl.textContent = selectedDate ? `${selectedDate} 紀錄` : '歷史紀錄與照片';
+      document.getElementById('logCount').textContent = `${filtered.length} 筆`;
+
+      if (filtered.length === 0) {
+        list.innerHTML = selectedDate
+          ? `<p style="font-size: 13px; color: var(--muted);">這一天（${selectedDate}）目前尚無紀錄，可以在上方表單直接新增。</p>`
+          : '<p style="font-size: 13px; color: var(--muted);">目前尚無紀錄，新增後將顯示於此。</p>';
         return;
       }
-      list.innerHTML = logs.map((item, idx) => `
+
+      list.innerHTML = filtered.map(({ item, idx }) => `
         <div class="log-entry">
           <div class="log-header">
             <span>${item.date} ${item.temp ? `・${item.temp}°C` : ''}</span>
@@ -930,27 +1156,34 @@
         </div>
       `).join('');
     }
+
     window.deleteLog = function(idx) {
       logs.splice(idx, 1);
       localStorage.setItem('nanny_logs', JSON.stringify(logs));
+      renderCalendar();
       renderLogs();
     };
+
     document.getElementById('logForm').addEventListener('submit', e => {
       e.preventDefault();
+      const targetDate = document.getElementById('logDate').value;
       try {
         logs.unshift({
-          date: document.getElementById('logDate').value,
+          date: targetDate,
           temp: document.getElementById('logTemp').value,
           meal: document.getElementById('logMeal').value,
           sleep: document.getElementById('logSleep').value,
           bath: document.getElementById('logBath').value,
           photos: pendingPhotos
         });
+        logs.sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : 0));
         localStorage.setItem('nanny_logs', JSON.stringify(logs));
         e.target.reset();
         pendingPhotos = [];
         document.getElementById('photoPreview').innerHTML = '';
-        document.getElementById('logDate').value = today;
+        document.getElementById('logDate').value = targetDate;
+        selectedDate = targetDate;
+        renderCalendar();
         renderLogs();
       } catch (err) {
         logs.shift();
@@ -1026,6 +1259,7 @@
     });
 
     // Init
+    renderCalendar();
     renderLogs();
     renderLeaves();
   </script>

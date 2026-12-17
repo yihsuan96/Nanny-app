@@ -85,6 +85,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .badge {
@@ -95,6 +96,17 @@
       padding: 3px 8px;
       border-radius: 999px;
       border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .notice {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
     }
 
     .grid-2 {
@@ -226,6 +238,17 @@
       cursor: pointer;
     }
 
+    button.btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
     button.btn-outline {
       background: transparent;
       color: var(--text);
@@ -236,6 +259,21 @@
       cursor: pointer;
     }
 
+    .photo-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .photo-preview-grid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
     .log-entry {
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -243,6 +281,8 @@
       margin-top: 10px;
       background: #fafafa;
       font-size: 13px;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .log-header {
@@ -256,6 +296,21 @@
     .log-meta {
       color: var(--muted);
       margin-bottom: 4px;
+    }
+
+    .log-photos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .log-photos img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
     }
 
     /* Bottom Navigation */
@@ -293,13 +348,47 @@
     .nav-icon {
       font-size: 18px;
     }
+
+    /* 列印專用樣式 (Print / Save as PDF) */
+    @media print {
+      body {
+        background: #fff;
+        padding-bottom: 0;
+      }
+      nav, .no-print, .btn-outline, header p {
+        display: none !important;
+      }
+      header {
+        position: static;
+        border-bottom: 2px solid #18181b;
+        padding: 10px 0 14px;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .card {
+        border: none;
+        padding: 0;
+        margin-top: 16px;
+      }
+      .log-entry {
+        background: #fff;
+        border: 1px solid #d4d4d8;
+        margin-bottom: 12px;
+      }
+      .log-photos {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+    }
   </style>
 </head>
 <body>
 
   <header>
     <h1>到府保母協作本</h1>
-    <p>合約條款・薪資結構・每日聯絡簿</p>
+    <p>2027/09/01 起算・薪資結構・私密聯絡簿</p>
   </header>
 
   <main class="container">
@@ -319,6 +408,10 @@
             <div class="stat-label">已預付訂金</div>
             <div class="stat-value">$15,000</div>
           </div>
+        </div>
+        <div class="list-item">
+          <span class="label">預計上工日期</span>
+          <span class="value">2027 / 09 / 01</span>
         </div>
         <div class="list-item">
           <span class="label">政府補助申報金額（月薪）</span>
@@ -368,7 +461,7 @@
         </div>
         <div class="rule-item">
           <div class="rule-num">4</div>
-          <div>特休制度：滿半年 3 天、滿一年 7 天</div>
+          <div>特休制度：自 2027/09/01 起算，滿半年 3 天、滿一年 7 天</div>
         </div>
         <div class="rule-item">
           <div class="rule-num">5</div>
@@ -379,10 +472,13 @@
 
     <!-- Tab 2: 每日聯絡簿 -->
     <section id="tab-log" class="tab-panel">
-      <div class="card">
+      <div class="card no-print">
         <div class="card-title">
           <span>新增寶寶聯絡簿</span>
-          <span class="badge">自動存檔</span>
+          <span class="badge">🔒 僅存本機不公開</span>
+        </div>
+        <div class="notice">
+          照片與紀錄僅儲存在您目前這台裝置的瀏覽器中，不會上傳到 GitHub 或公開網路，別人完全看不到。建議定期使用下方「列印 / 存成 PDF」備份保存。
         </div>
         <form id="logForm">
           <div class="grid-2">
@@ -407,14 +503,19 @@
             <label for="logBath">洗澡 / 洗衣 / 活動備註</label>
             <textarea id="logBath" placeholder="例：已完成洗澡、小寶衣物已清洗；下午玩黑白卡 15 分鐘"></textarea>
           </div>
+          <div class="form-group">
+            <label for="logPhotos">上傳小朋友照片（可複選，自動壓縮省空間）</label>
+            <input type="file" id="logPhotos" accept="image/*" multiple />
+            <div id="photoPreview" class="photo-preview-grid"></div>
+          </div>
           <button type="submit" class="btn">儲存今日紀錄</button>
         </form>
       </div>
 
       <div class="card">
         <div class="card-title">
-          <span>歷史紀錄</span>
-          <span id="logCount" class="badge">0 筆</span>
+          <span>歷史紀錄與照片 <span id="logCount" class="badge" style="margin-left:6px;">0 筆</span></span>
+          <button type="button" class="btn-secondary no-print" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
         </div>
         <div id="logList">
           <p style="font-size: 13px; color: var(--muted);">目前尚無紀錄，新增後將顯示於此。</p>
@@ -427,13 +528,17 @@
       <div class="card">
         <div class="card-title">
           <span>特休假額度管理</span>
-          <span class="badge">半年3天 / 一年7天</span>
+          <span class="badge">2027/09/01 起算</span>
+        </div>
+        <div class="notice" id="tenureStatus">
+          計算年資中...
         </div>
         <div class="form-group">
-          <label for="leaveTier">目前適用年資</label>
+          <label for="leaveTier">特休額度（可依實際狀況手動調整）</label>
           <select id="leaveTier">
-            <option value="3">滿半年（3 天特休）</option>
-            <option value="7">滿一年（7 天特休）</option>
+            <option value="0">未滿半年（0 天特休）</option>
+            <option value="3">滿半年（2028/03/01 起・3 天特休）</option>
+            <option value="7">滿一年（2028/09/01 起・7 天特休）</option>
           </select>
         </div>
         <div class="grid-2" style="margin-bottom: 12px;">
@@ -443,7 +548,7 @@
           </div>
           <div class="stat-box">
             <div class="stat-label">剩餘天數</div>
-            <div class="stat-value" id="remainLeaveDays">3</div>
+            <div class="stat-value" id="remainLeaveDays">0</div>
           </div>
         </div>
         <form id="leaveForm">
@@ -501,6 +606,47 @@
     document.getElementById('logDate').value = today;
     document.getElementById('leaveDate').value = today;
 
+    // Photo compression helper (keeps localStorage lightweight)
+    let pendingPhotos = [];
+    function compressImage(file, maxWidth = 800, quality = 0.7) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('logPhotos').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files);
+      pendingPhotos = [];
+      const preview = document.getElementById('photoPreview');
+      preview.innerHTML = '';
+      for (const file of files) {
+        const dataUrl = await compressImage(file);
+        pendingPhotos.push(dataUrl);
+        const img = document.createElement('img');
+        img.src = dataUrl;
+        preview.appendChild(img);
+      }
+    });
+
     // Daily Log Storage
     let logs = JSON.parse(localStorage.getItem('nanny_logs') || '[]');
     function renderLogs() {
@@ -519,6 +665,11 @@
           ${item.meal ? `<div class="log-meta"><strong>飲食：</strong>${item.meal}</div>` : ''}
           ${item.sleep ? `<div class="log-meta"><strong>作息：</strong>${item.sleep}</div>` : ''}
           ${item.bath ? `<div class="log-meta"><strong>備註：</strong>${item.bath}</div>` : ''}
+          ${item.photos && item.photos.length > 0 ? `
+            <div class="log-photos">
+              ${item.photos.map(src => `<img src="${src}" alt="寶寶紀錄照片" />`).join('')}
+            </div>
+          ` : ''}
         </div>
       `).join('');
     }
@@ -529,23 +680,52 @@
     };
     document.getElementById('logForm').addEventListener('submit', e => {
       e.preventDefault();
-      logs.unshift({
-        date: document.getElementById('logDate').value,
-        temp: document.getElementById('logTemp').value,
-        meal: document.getElementById('logMeal').value,
-        sleep: document.getElementById('logSleep').value,
-        bath: document.getElementById('logBath').value
-      });
-      localStorage.setItem('nanny_logs', JSON.stringify(logs));
-      e.target.reset();
-      document.getElementById('logDate').value = today;
-      renderLogs();
+      try {
+        logs.unshift({
+          date: document.getElementById('logDate').value,
+          temp: document.getElementById('logTemp').value,
+          meal: document.getElementById('logMeal').value,
+          sleep: document.getElementById('logSleep').value,
+          bath: document.getElementById('logBath').value,
+          photos: pendingPhotos
+        });
+        localStorage.setItem('nanny_logs', JSON.stringify(logs));
+        e.target.reset();
+        pendingPhotos = [];
+        document.getElementById('photoPreview').innerHTML = '';
+        document.getElementById('logDate').value = today;
+        renderLogs();
+      } catch (err) {
+        logs.shift();
+        alert('手機瀏覽器儲存空間已滿！請先將舊紀錄「列印 / 存成 PDF」後再刪除幾筆舊照片。');
+      }
     });
 
-    // Leave Storage
+    // Leave Storage & Tenure Calculation from 2027-09-01
+    const startDate = new Date('2027-09-01T00:00:00');
+    const now = new Date();
+    const diffMs = now - startDate;
+    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    const tenureStatus = document.getElementById('tenureStatus');
+    let autoTier = '0';
+
+    if (now < startDate) {
+      tenureStatus.textContent = `尚未到職（預計 2027/09/01 開始起算，距離現在還有 ${Math.abs(diffDays)} 天）。`;
+      autoTier = '0';
+    } else if (now >= new Date('2028-09-01T00:00:00')) {
+      tenureStatus.textContent = `已於 2027/09/01 到職，目前年資已滿一年（享有 7 天特休）。`;
+      autoTier = '7';
+    } else if (now >= new Date('2028-03-01T00:00:00')) {
+      tenureStatus.textContent = `已於 2027/09/01 到職，目前年資已滿半年（享有 3 天特休）。`;
+      autoTier = '3';
+    } else {
+      tenureStatus.textContent = `已於 2027/09/01 到職，目前年資未滿半年（2028/03/01 起享有 3 天特休）。`;
+      autoTier = '0';
+    }
+
     let leaves = JSON.parse(localStorage.getItem('nanny_leaves') || '[]');
     const leaveTier = document.getElementById('leaveTier');
-    leaveTier.value = localStorage.getItem('nanny_leave_tier') || '3';
+    leaveTier.value = localStorage.getItem('nanny_leave_tier') || autoTier;
 
     function renderLeaves() {
       const totalAllowed = parseFloat(leaveTier.value);

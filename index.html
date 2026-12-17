@@ -49,14 +49,11 @@
       --shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
-      padding: 0 0 88px 0;
+      padding: 0 0 84px 0;
       font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
       background-color: var(--bg);
       color: var(--ink);
@@ -65,684 +62,296 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .container {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 18px 16px 24px;
-    }
+    .container { max-width: 480px; margin: 0 auto; padding: 16px 14px 20px; }
 
     /* Header */
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--line);
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .avatar-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      border: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: var(--accent);
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--accent-soft); border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; color: var(--accent);
     }
-    .brand-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin: 0;
-      color: var(--ink);
-    }
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 2px 0 0 0;
-      font-weight: 400;
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand-title { font-size: 17px; font-weight: 700; margin: 0; color: var(--ink); }
+    .brand-sub { font-size: 11.5px; color: var(--muted); margin: 1px 0 0 0; }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
     .icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: var(--paper);
-      color: var(--ink);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
+      width: 32px; height: 32px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--paper);
+      color: var(--ink); cursor: pointer; display: flex;
+      align-items: center; justify-content: center; font-size: 14px;
     }
     .date-badge {
-      background: var(--paper);
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--accent);
+      background: var(--paper); padding: 5px 10px; border-radius: 8px;
+      border: 1px solid var(--line); font-size: 12.5px; font-weight: 500; color: var(--accent);
     }
 
     /* Card */
     .card {
-      background: var(--paper);
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-      padding: 16px;
-      margin-bottom: 14px;
+      background: var(--paper); border-radius: var(--radius);
+      border: 1px solid var(--line); box-shadow: var(--shadow);
+      padding: 14px 15px; margin-bottom: 12px;
     }
     .card-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin: 0 0 12px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: var(--ink);
+      font-size: 13.5px; font-weight: 700; margin: 0 0 10px 0;
+      display: flex; align-items: center; justify-content: space-between; color: var(--ink);
     }
     .badge-pill {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 8px;
-      border-radius: 6px;
+      font-size: 11px; font-weight: 500; color: var(--accent);
+      background: var(--accent-soft); padding: 2px 8px; border-radius: 6px;
     }
     .ghost-btn {
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--line);
-      padding: 4px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-family: inherit;
+      font-size: 11px; font-weight: 500; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid var(--line);
+      padding: 4px 9px; border-radius: 8px; cursor: pointer; font-family: inherit;
     }
-    .ghost-btn:active { opacity: 0.8; }
 
-    /* Quick Action Buttons */
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+    /* Handover Note Strip */
+    .handover-bar {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--sand-soft); border: 1px solid var(--line);
+      border-radius: 12px; padding: 8px 12px; margin-bottom: 12px;
+      font-size: 12px; color: var(--ink);
     }
+    .handover-bar input {
+      border: none; background: transparent; padding: 2px 0;
+      font-size: 12.5px; color: var(--ink); width: 100%; outline: none;
+    }
+
+    /* 3 Status Summary Tiles */
+    .status-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
+    }
+    .status-tile {
+      background: var(--paper); border: 1px solid var(--line);
+      border-radius: 12px; padding: 10px 8px; text-align: center; box-shadow: var(--shadow);
+    }
+    .status-label { font-size: 10.5px; color: var(--muted); }
+    .status-val { font-size: 15px; font-weight: 700; color: var(--accent); margin: 2px 0; }
+    .status-sub { font-size: 10px; color: var(--muted); }
+
+    /* 3x3 Quick Action Grid */
+    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .quick-btn {
-      background: var(--sub-bg);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 11px 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
-      font-family: inherit;
-      color: var(--ink);
+      border: 1px solid var(--line); border-radius: 12px; padding: 11px 4px;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      cursor: pointer; font-family: inherit; color: var(--ink);
+      transition: transform 0.1s ease;
     }
-    .quick-btn:active { transform: scale(0.97); }
-    .quick-btn .icon { font-size: 20px; line-height: 1.1; }
+    .quick-btn:active { transform: scale(0.96); }
+    .quick-btn .icon { font-size: 19px; line-height: 1.1; }
     .quick-btn .label { font-size: 12px; font-weight: 500; }
-    .bg-milk { background: var(--slate-soft); }
-    .bg-diaper { background: var(--sand-soft); }
+    .bg-milk { background: var(--sand-soft); }
+    .bg-diaper { background: var(--slate-soft); }
     .bg-sleep { background: var(--sub-bg); }
-    .bg-food { background: var(--accent-soft); }
+    .bg-temp { background: var(--sand-soft); }
     .bg-med { background: var(--terracotta-soft); }
+    .bg-bath { background: var(--accent-soft); }
+    .bg-food { background: var(--accent-soft); }
+    .bg-sym { background: var(--terracotta-soft); }
     .bg-leave { background: var(--slate-soft); }
 
     /* Feeding Timer */
     .timer-display {
-      text-align: center;
-      background: var(--sub-bg);
-      border: 1px solid var(--sub-line);
-      border-radius: 12px;
-      padding: 14px 10px;
-      margin-bottom: 10px;
+      text-align: center; background: var(--sub-bg); border: 1px solid var(--sub-line);
+      border-radius: 12px; padding: 10px; margin-bottom: 8px;
     }
-    .timer-digits {
-      font-size: 30px;
-      font-weight: 700;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 1px;
-    }
-    .timer-sides {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
+    .timer-digits { font-size: 26px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .timer-sides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
     .side-btn {
-      border: 1px solid var(--line);
-      background: var(--sub-bg);
-      color: var(--muted);
-      border-radius: 8px;
-      padding: 7px 4px;
-      font-size: 12px;
-      font-family: inherit;
-      cursor: pointer;
+      border: 1px solid var(--line); background: var(--sub-bg); color: var(--muted);
+      border-radius: 8px; padding: 6px 4px; font-size: 11.5px; font-family: inherit; cursor: pointer;
     }
-    .side-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 700;
-    }
-    .timer-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-    }
+    .side-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+    .timer-controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
 
-    /* Daily Summary Strip */
-    .summary-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-      background: var(--sub-bg);
-      border: 1px solid var(--sub-line);
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
+    /* 24h Schedule Bar */
+    .timeline-axis {
+      display: flex; justify-content: space-between; font-size: 10px; color: var(--muted);
+      margin-bottom: 4px; padding: 0 2px;
     }
-    .sum-val { font-size: 14px; font-weight: 700; color: var(--accent); }
-    .sum-label { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    .timeline-track {
+      position: relative; height: 34px; background: var(--sub-bg);
+      border: 1px solid var(--sub-line); border-radius: 10px; overflow: hidden;
+    }
+    .tl-grid-line {
+      position: absolute; top: 0; bottom: 0; width: 1px; background: var(--sub-line);
+    }
+    .tl-dot {
+      position: absolute; top: 50%; transform: translate(-50%, -50%);
+      width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--paper);
+    }
+    .tl-milk { background: var(--sand); }
+    .tl-diaper { background: var(--slate); }
+    .tl-sleep { background: var(--accent); }
+    .tl-med { background: var(--terracotta); }
+    .tl-legend {
+      display: flex; justify-content: center; gap: 12px; margin-top: 8px;
+      font-size: 10.5px; color: var(--muted);
+    }
+    .tl-leg-item { display: flex; align-items: center; gap: 4px; }
+    .tl-swatch { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
-    /* Mood Stickers */
-    .mood-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 6px;
+    /* Mini Bar Chart */
+    .bar-chart {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      height: 110px; gap: 6px; padding: 12px 4px 4px;
+      background: var(--sub-bg); border: 1px solid var(--sub-line); border-radius: 12px;
     }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .bar-val { font-size: 9.5px; color: var(--muted); margin-bottom: 3px; }
+    .bar-fill { width: 70%; max-width: 24px; background: var(--sand); border-radius: 5px 5px 2px 2px; min-height: 3px; transition: height 0.25s ease; }
+    .bar-fill.today { background: var(--accent); }
+    .bar-lbl { font-size: 9.5px; color: var(--muted); margin-top: 4px; }
+
+    /* Sub-tabs inside Growth */
+    .sub-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: var(--sub-bg); padding: 4px; border-radius: 10px;
+      border: 1px solid var(--sub-line); margin-bottom: 12px;
+    }
+    .sub-tab-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 6px 4px; border-radius: 7px; font-size: 12px; font-family: inherit; cursor: pointer;
+    }
+    .sub-tab-btn.active { background: var(--paper); color: var(--accent); font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+
+    /* Mood / Logs / Inputs */
+    .mood-row { display: flex; justify-content: space-between; gap: 6px; }
     .mood-btn {
-      flex: 1;
-      border: 1px solid var(--line);
-      background: var(--sub-bg);
-      border-radius: 10px;
-      padding: 8px 2px;
-      font-size: 11px;
-      font-family: inherit;
-      font-weight: 400;
-      color: var(--muted);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
+      flex: 1; border: 1px solid var(--line); background: var(--sub-bg); border-radius: 10px;
+      padding: 7px 2px; font-size: 11px; font-family: inherit; color: var(--muted);
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
     }
-    .mood-btn .emoji { font-size: 18px; }
-    .mood-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 700;
-    }
+    .mood-btn .emoji { font-size: 17px; }
+    .mood-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
 
-    /* Calendar */
-    .cal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-    .cal-nav {
-      background: var(--sub-bg);
-      border: 1px solid var(--line);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-weight: 500;
-      color: var(--ink);
-      cursor: pointer;
-    }
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      text-align: center;
-      gap: 4px;
-    }
-    .cal-weekday {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--muted);
-      padding-bottom: 6px;
-    }
-    .cal-day {
-      height: 38px;
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 400;
-      cursor: pointer;
-      border: 1px solid transparent;
-    }
-    .cal-day.empty { cursor: default; }
-    .cal-day.today { background: var(--sand-soft); font-weight: 700; color: var(--ink); }
-    .cal-day.selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 700;
-    }
-    .cal-dots { display: flex; gap: 3px; margin-top: 2px; height: 5px; }
-    .dot { width: 5px; height: 5px; border-radius: 50%; }
-    .dot-log { background: var(--sage); }
-    .dot-med { background: var(--terracotta); }
-    .dot-leave { background: var(--slate); }
-    .cal-legend {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--sub-line);
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .legend-item { display: flex; align-items: center; gap: 5px; }
-
-    /* Timeline Log */
-    .log-list { display: flex; flex-direction: column; gap: 8px; }
+    .log-list { display: flex; flex-direction: column; gap: 7px; }
     .log-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--sub-bg);
-      border: 1px solid var(--sub-line);
-      padding: 10px 12px;
-      border-radius: 10px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--sub-bg); border: 1px solid var(--sub-line);
+      padding: 9px 11px; border-radius: 10px; font-size: 13px;
     }
     .log-item.is-leave { background: var(--slate-soft); border-color: var(--line); }
-    .log-left { display: flex; align-items: center; gap: 10px; }
-    .log-time { font-size: 12px; font-weight: 500; color: var(--muted); min-width: 42px; }
-    .log-icon { font-size: 16px; }
-    .log-text { font-size: 13.5px; font-weight: 400; color: var(--ink); }
-    .del-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 16px;
-      cursor: pointer;
-      padding: 2px 6px;
-    }
-    .empty-state { text-align: center; color: var(--muted); font-size: 13px; padding: 14px 0; }
+    .log-left { display: flex; align-items: center; gap: 8px; }
+    .log-time { font-size: 11.5px; font-weight: 500; color: var(--muted); min-width: 40px; }
+    .del-btn { background: transparent; border: none; color: var(--muted); font-size: 16px; cursor: pointer; padding: 0 4px; }
+    .empty-state { text-align: center; color: var(--muted); font-size: 12.5px; padding: 12px 0; }
 
-    /* Checklist & Inputs */
-    .checklist-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--sub-line);
-    }
-    .checklist-item:last-child { border-bottom: none; }
-    .checklist-label { display: flex; align-items: center; gap: 10px; font-size: 13.5px; cursor: pointer; }
-    .checklist-label input { width: 16px; height: 16px; accent-color: var(--accent); }
-    .done-text { text-decoration: line-through; color: var(--muted); }
-    .input-row { display: flex; gap: 8px; margin-top: 10px; }
+    .input-row { display: flex; gap: 8px; margin-top: 8px; }
     input[type="text"], input[type="number"], input[type="date"], textarea {
-      width: 100%;
-      border: 1px solid var(--line);
-      background: var(--sub-bg);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-family: inherit;
-      font-size: 13.5px;
-      color: var(--ink);
-      outline: none;
+      width: 100%; border: 1px solid var(--line); background: var(--sub-bg);
+      border-radius: 10px; padding: 9px 11px; font-family: inherit;
+      font-size: 13px; color: var(--ink); outline: none;
     }
     input:focus, textarea:focus { border-color: var(--accent); background: var(--paper); }
     .pill-btn {
-      background: var(--accent);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-family: inherit;
-      font-weight: 500;
-      font-size: 13px;
-      cursor: pointer;
-      white-space: nowrap;
+      background: var(--accent); color: #FFFFFF; border: none; border-radius: 10px;
+      padding: 8px 14px; font-family: inherit; font-weight: 500; font-size: 12.5px;
+      cursor: pointer; white-space: nowrap;
     }
     body.dark .pill-btn { color: #1B1C1A; font-weight: 700; }
-    .pill-btn.secondary {
-      background: var(--sub-bg);
-      color: var(--ink);
-      border: 1px solid var(--line);
-    }
-    .pill-btn:active { opacity: 0.9; }
+    .pill-btn.secondary { background: var(--sub-bg); color: var(--ink); border: 1px solid var(--line); }
 
-    /* Growth Chart */
-    .chart-wrap {
-      background: var(--sub-bg);
-      border: 1px solid var(--sub-line);
-      border-radius: 12px;
-      padding: 10px;
-      margin-bottom: 12px;
+    /* Compact Agree Tab */
+    .agree-compact-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+      padding: 11px 14px; margin-bottom: 10px; cursor: pointer; width: 100%;
+      font-family: inherit; color: var(--ink); text-align: left; box-shadow: var(--shadow);
     }
-    .metric-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
+    .ac-title { font-size: 13px; font-weight: 700; }
+    .ac-sub { font-size: 11.5px; color: var(--muted); margin-left: 8px; }
+    .ac-tag { font-size: 11px; color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 6px; }
+    .pto-box { background: var(--sand-soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+    .pto-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+    .pto-bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 4px; }
+    .pto-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+    .pto-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); }
+    .leave-compact-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--sub-bg); border: 1px solid var(--sub-line); border-radius: 10px;
+      padding: 8px 10px; font-size: 12px; margin-bottom: 8px; color: var(--muted);
     }
-    .metric-tab {
-      border: 1px solid var(--line);
-      background: var(--sub-bg);
-      color: var(--muted);
-      border-radius: 8px;
-      padding: 6px 4px;
-      font-size: 12px;
-      font-family: inherit;
-      cursor: pointer;
-    }
-    .metric-tab.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 700;
+    .leave-compact-row strong { color: var(--ink); margin-left: 2px; margin-right: 8px; }
+    .mini-backup-row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+    .mini-link-btn {
+      background: transparent; border: 1px solid var(--line); color: var(--muted);
+      border-radius: 8px; padding: 5px 10px; font-size: 11.5px; font-family: inherit; cursor: pointer;
     }
 
-    /* Collapsible Contract Summary Button */
-    .contract-trigger {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      cursor: pointer;
-      font-family: inherit;
-      color: var(--ink);
-      text-align: left;
-    }
-    .contract-trigger-left { display: flex; flex-direction: column; gap: 2px; }
-    .contract-trigger-title { font-size: 14px; font-weight: 700; }
-    .contract-trigger-sub { font-size: 12px; color: var(--muted); }
-    .contract-trigger-arrow {
-      font-size: 12px;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-weight: 500;
-      white-space: nowrap;
-    }
-
-    /* Agreement & Salary Summary inside modal/drawer */
+    /* Contract Drawer Contents */
     .salary-box {
-      background: var(--accent-soft);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      margin-bottom: 12px;
+      background: var(--accent-soft); border: 1px solid var(--line);
+      border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 12px;
     }
-    .salary-num { font-size: 26px; font-weight: 700; margin: 2px 0; color: var(--accent); }
+    .salary-num { font-size: 26px; font-weight: 700; color: var(--accent); }
     .salary-split {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line);
     }
-    .split-item .split-val { font-size: 13.5px; font-weight: 700; color: var(--ink); }
-    .split-item .split-label { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
-
-    .pto-box {
-      background: var(--sand-soft);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-    }
-    .pto-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
-    .pto-title { font-size: 12.5px; font-weight: 700; color: var(--ink); }
-    .pto-val { font-size: 14px; font-weight: 700; color: var(--accent); }
-    .pto-bar { height: 7px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 6px; }
-    .pto-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.3s ease; }
-    .pto-meta { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; }
-
-    .leave-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .stat-box { background: var(--sub-bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 6px; text-align: center; }
-    .stat-num { font-size: 18px; font-weight: 700; color: var(--ink); }
-    .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
+    .split-val { font-size: 13px; font-weight: 700; }
+    .split-label { font-size: 10.5px; color: var(--muted); }
     .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .tag {
-      background: var(--accent-soft);
-      border: 1px solid var(--line);
-      color: var(--accent);
-      font-size: 11.5px;
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-weight: 500;
-    }
-    .rule-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 7px 0;
-      border-bottom: 1px solid var(--sub-line);
-      font-size: 13px;
-    }
+    .tag { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); font-size: 11.5px; padding: 3px 9px; border-radius: 6px; }
+    .rule-item { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--sub-line); font-size: 12.5px; }
     .rule-item:last-child { border-bottom: none; }
     .rule-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 700;
-      flex-shrink: 0;
-      margin-top: 1px;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 19px; height: 19px; border-radius: 6px; background: var(--accent-soft);
+      color: var(--accent); font-size: 10.5px; font-weight: 700; flex-shrink: 0; margin-top: 1px;
     }
 
+    /* Growth Chart */
+    .chart-wrap { background: var(--sub-bg); border: 1px solid var(--sub-line); border-radius: 12px; padding: 10px; margin-bottom: 12px; }
+    .metric-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .metric-tab { border: 1px solid var(--line); background: var(--sub-bg); color: var(--muted); border-radius: 8px; padding: 6px 4px; font-size: 12px; font-family: inherit; cursor: pointer; }
+    .metric-tab.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
 
-    /* Ultra-compact Agree Tab */
-    .agree-compact-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 10px;
-      cursor: pointer;
-      width: 100%;
-      font-family: inherit;
-      color: var(--ink);
-      text-align: left;
-      box-shadow: var(--shadow);
-    }
-    .agree-compact-bar .ac-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-    .agree-compact-bar .ac-title {
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .agree-compact-bar .ac-sub {
-      font-size: 11.5px;
-      color: var(--muted);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .agree-compact-bar .ac-tag {
-      font-size: 11px;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .leave-compact-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--sub-bg);
-      border: 1px solid var(--sub-line);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12px;
-      margin-bottom: 8px;
-    }
-    .leave-compact-stats {
-      display: flex;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .leave-compact-stats strong {
-      color: var(--ink);
-      margin-left: 2px;
-    }
-    .mini-backup-row {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 6px;
-    }
-    .mini-link-btn {
-      background: transparent;
-      border: 1px solid var(--line);
-      color: var(--muted);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 11.5px;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    /* Bottom Navigation */
+    /* Bottom Nav (4 tabs) */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--paper);
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 0 14px;
-      z-index: 20;
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--paper);
+      border-top: 1px solid var(--line); display: flex; justify-content: space-around;
+      padding: 7px 0 13px; z-index: 20;
     }
     .nav-btn {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-family: inherit;
-      font-size: 11.5px;
-      color: var(--muted);
-      cursor: pointer;
-      padding: 5px 18px;
-      border-radius: 10px;
-      font-weight: 500;
+      background: none; border: none; display: flex; flex-direction: column;
+      align-items: center; gap: 2px; font-family: inherit; font-size: 11px;
+      color: var(--muted); cursor: pointer; padding: 5px 14px; border-radius: 10px; font-weight: 500;
     }
-    .nav-btn .nav-icon { font-size: 18px; }
+    .nav-btn .nav-icon { font-size: 17px; }
     .nav-btn.active { color: var(--accent); font-weight: 700; background: var(--accent-soft); }
 
-    /* Modal / Drawer */
+    /* Modal */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 20, 18, 0.5);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
+      position: fixed; inset: 0; background: rgba(20, 20, 18, 0.5);
+      display: none; align-items: flex-end; justify-content: center; z-index: 50;
     }
     .modal-backdrop.show { display: flex; }
     .modal-sheet {
-      background: var(--paper);
-      width: 100%;
-      max-width: 480px;
-      max-height: 85vh;
-      overflow-y: auto;
-      border-top-left-radius: 20px;
-      border-top-right-radius: 20px;
-      padding: 20px 18px 28px;
-      animation: slideUp 0.2s ease;
+      background: var(--paper); width: 100%; max-width: 480px; max-height: 85vh;
+      overflow-y: auto; border-top-left-radius: 20px; border-top-right-radius: 20px;
+      padding: 18px 16px 26px; animation: slideUp 0.2s ease;
     }
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
-    .chip {
-      background: var(--sub-bg);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 7px 14px;
-      font-size: 13px;
-      font-family: inherit;
-      color: var(--ink);
-      cursor: pointer;
-    }
-    .chip.selected {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 700;
-    }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .chip { background: var(--sub-bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 13px; font-size: 13px; font-family: inherit; color: var(--ink); cursor: pointer; }
+    .chip.selected { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
 
     /* Toast */
     .toast {
-      position: fixed;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-16px);
-      background: var(--ink);
-      color: var(--bg);
-      padding: 8px 18px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 100;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      background: var(--ink); color: var(--bg); padding: 8px 16px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 500; opacity: 0; pointer-events: none;
+      transition: all 0.2s ease; z-index: 100;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -751,14 +360,14 @@
 </head>
 <body>
 
-  <div class="toast" id="toast">已儲存記錄</div>
+  <div class="toast" id="toast">已儲存</div>
 
   <div class="container">
-    <!-- Minimal Editorial Header -->
+    <!-- Header -->
     <div class="header">
       <div class="brand">
         <div class="avatar-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 21c0-5 4-9 9-9-1 5-5 9-9 9z"/>
             <path d="M12 21c0-5-4-9-9-9 1 5 5 9 9 9z"/>
             <path d="M12 21V9"/>
@@ -767,22 +376,66 @@
         </div>
         <div>
           <h1 class="brand-title">小寶日常聯絡簿</h1>
-          <p class="brand-sub">到府托育作息與約定管理</p>
+          <p class="brand-sub">到宅保母作息與成長紀錄</p>
         </div>
       </div>
       <div class="header-actions">
-        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" title="切換深色模式">🌙</button>
+        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" title="深色模式">🌙</button>
         <div class="date-badge" id="selectedDateBadge">12/17</div>
       </div>
     </div>
 
     <!-- TAB 1: DAILY -->
     <div id="tab-daily">
-      <!-- Feeding Timer Card -->
+      <!-- Handover Pin -->
+      <div class="handover-bar">
+        <span>📌</span>
+        <input type="text" id="handoverInput" placeholder="交接叮嚀：例如微紅屁屁請多水洗、早晚擦屁屁膏…" oninput="saveHandover()" />
+      </div>
+
+      <!-- 3 Status Summary Tiles -->
+      <div class="status-grid">
+        <div class="status-tile">
+          <div class="status-label">今日奶量</div>
+          <div class="status-val" id="tileMilk">0 ml</div>
+          <div class="status-sub" id="tileMilkCount">0 次</div>
+        </div>
+        <div class="status-tile">
+          <div class="status-label">換尿布</div>
+          <div class="status-val" id="tileDiaper">0 次</div>
+          <div class="status-sub" id="tilePoop">便便 0</div>
+        </div>
+        <div class="status-tile">
+          <div class="status-label">今日狀態</div>
+          <div class="status-val" id="tileMood">未標記</div>
+          <div class="status-sub" id="tileLogTotal">共 0 筆</div>
+        </div>
+      </div>
+
+      <!-- 3x3 Quick Action Grid -->
+      <div class="card">
+        <div class="card-title">
+          <span>快速記錄</span>
+          <span class="badge-pill">含到宅請假</span>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-btn bg-milk" onclick="openModal('milk')"><span class="icon">🍼</span><span class="label">喝奶</span></button>
+          <button class="quick-btn bg-diaper" onclick="openModal('diaper')"><span class="icon">🧻</span><span class="label">換尿布</span></button>
+          <button class="quick-btn bg-sleep" onclick="openModal('sleep')"><span class="icon">🌙</span><span class="label">睡眠</span></button>
+          <button class="quick-btn bg-temp" onclick="openModal('temp')"><span class="icon">🌡️</span><span class="label">體溫</span></button>
+          <button class="quick-btn bg-med" onclick="openModal('med')"><span class="icon">💊</span><span class="label">餵藥/保健</span></button>
+          <button class="quick-btn bg-bath" onclick="openModal('bath')"><span class="icon">🛁</span><span class="label">洗澡</span></button>
+          <button class="quick-btn bg-food" onclick="openModal('food')"><span class="icon">🥣</span><span class="label">副食品</span></button>
+          <button class="quick-btn bg-sym" onclick="openModal('sym')"><span class="icon">📋</span><span class="label">症狀/異常</span></button>
+          <button class="quick-btn bg-leave" onclick="openModal('leave')"><span class="icon">📅</span><span class="label">請假/調休</span></button>
+        </div>
+      </div>
+
+      <!-- Feeding Timer (Compact) -->
       <div class="card">
         <div class="card-title">
           <span>餵奶計時器</span>
-          <span class="badge-pill" id="timerSideBadge">瓶餵 / 親餵</span>
+          <span class="badge-pill" id="timerSideBadge">左側親餵</span>
         </div>
         <div class="timer-display">
           <div class="timer-digits" id="timerDigits">00:00</div>
@@ -799,88 +452,57 @@
         </div>
       </div>
 
-      <!-- Quick Actions -->
-      <div class="card">
-        <div class="card-title">
-          <span>快速記錄</span>
-          <span class="badge-pill">含請假登記</span>
-        </div>
-        <div class="quick-grid">
-          <button class="quick-btn bg-milk" onclick="openModal('milk')">
-            <span class="icon">🍼</span>
-            <span class="label">喝奶</span>
-          </button>
-          <button class="quick-btn bg-diaper" onclick="openModal('diaper')">
-            <span class="icon">🧻</span>
-            <span class="label">尿布</span>
-          </button>
-          <button class="quick-btn bg-sleep" onclick="openModal('sleep')">
-            <span class="icon">🌙</span>
-            <span class="label">小睡</span>
-          </button>
-          <button class="quick-btn bg-food" onclick="openModal('food')">
-            <span class="icon">🥣</span>
-            <span class="label">副食品</span>
-          </button>
-          <button class="quick-btn bg-med" onclick="openModal('med')">
-            <span class="icon">🌡️</span>
-            <span class="label">體溫/藥</span>
-          </button>
-          <button class="quick-btn bg-leave" onclick="openModal('leave')">
-            <span class="icon">📅</span>
-            <span class="label">請假/調休</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Calendar -->
-      <div class="card">
-        <div class="cal-header">
-          <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
-          <span style="font-weight:700; font-size:14.5px;" id="calTitle">2026年 12月</span>
-          <button class="cal-nav" onclick="changeMonth(1)">›</button>
-        </div>
-        <div class="cal-grid" id="calGrid"></div>
-        <div class="cal-legend">
-          <span class="legend-item"><span class="dot dot-log"></span>日常</span>
-          <span class="legend-item"><span class="dot dot-med"></span>體溫/藥</span>
-          <span class="legend-item"><span class="dot dot-leave"></span>請假/調休</span>
-        </div>
-      </div>
-
       <!-- Mood -->
       <div class="card">
         <div class="card-title">今日狀態</div>
         <div class="mood-row" id="moodRow"></div>
       </div>
 
-      <!-- Logs -->
+      <!-- Today Logs -->
       <div class="card">
         <div class="card-title">
-          <span>作息與請假紀錄</span>
-          <button class="ghost-btn" onclick="copyDailyReport()">複製今日日報</button>
-        </div>
-        <div class="summary-strip">
-          <div>
-            <div class="sum-val" id="sumMilk">0 ml</div>
-            <div class="sum-label">總奶量</div>
-          </div>
-          <div>
-            <div class="sum-val" id="sumDiaper">0 次</div>
-            <div class="sum-label">換尿布</div>
-          </div>
-          <div>
-            <div class="sum-val" id="sumLogCount">0 筆</div>
-            <div class="sum-label">今日紀錄</div>
-          </div>
+          <span>當日明細</span>
+          <button class="ghost-btn" onclick="copyDailyReport()">複製 LINE 日報</button>
         </div>
         <div class="log-list" id="logList"></div>
       </div>
 
       <!-- Highlight -->
       <div class="card">
-        <div class="card-title">今日觀察與活動紀錄</div>
-        <textarea id="highlightInput" rows="2" placeholder="記錄小寶今日表現、活動互動或接送提醒…" oninput="saveHighlight()"></textarea>
+        <div class="card-title">今日觀察與活動</div>
+        <textarea id="highlightInput" rows="2" placeholder="記錄小寶今日表現、大月齡活動互動…" oninput="saveHighlight()"></textarea>
+      </div>
+    </div>
+
+    <!-- TAB 2: SCHEDULE & TRENDS -->
+    <div id="tab-analysis" class="hidden">
+      <!-- 24h Schedule Bar -->
+      <div class="card">
+        <div class="card-title">
+          <span>24 小時作息分布</span>
+          <span class="badge-pill" id="tlDateBadge">12/17</span>
+        </div>
+        <div class="timeline-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+        <div class="timeline-track" id="tlTrack">
+          <div class="tl-grid-line" style="left:25%"></div>
+          <div class="tl-grid-line" style="left:50%"></div>
+          <div class="tl-grid-line" style="left:75%"></div>
+        </div>
+        <div class="tl-legend">
+          <span class="tl-leg-item"><span class="tl-swatch tl-milk"></span>喝奶</span>
+          <span class="tl-leg-item"><span class="tl-swatch tl-diaper"></span>尿布</span>
+          <span class="tl-leg-item"><span class="tl-swatch tl-sleep"></span>睡眠</span>
+          <span class="tl-leg-item"><span class="tl-swatch tl-med"></span>體溫/藥</span>
+        </div>
+      </div>
+
+      <!-- 7-Day Milk Trend -->
+      <div class="card">
+        <div class="card-title">
+          <span>近 7 天總奶量趨勢</span>
+          <span class="badge-pill" id="avgMilkBadge">日均 0 ml</span>
+        </div>
+        <div class="bar-chart" id="milkTrendChart"></div>
       </div>
 
       <!-- Checklist -->
@@ -894,82 +516,115 @@
       </div>
     </div>
 
-    <!-- TAB 2: GROWTH CURVE -->
+    <!-- TAB 3: GROWTH & MEDICAL -->
     <div id="tab-growth" class="hidden">
-      <div class="card">
-        <div class="card-title">
-          <span>成長曲線圖</span>
-          <span class="badge-pill" id="growthLatestBadge">尚無紀錄</span>
-        </div>
-        <div class="metric-tabs">
-          <button class="metric-tab active" onclick="setGrowthMetric('weight', this)">體重 (kg)</button>
-          <button class="metric-tab" onclick="setGrowthMetric('height', this)">身高 (cm)</button>
-          <button class="metric-tab" onclick="setGrowthMetric('head', this)">頭圍 (cm)</button>
-        </div>
-        <div class="chart-wrap">
-          <svg id="growthChart" viewBox="0 0 360 190" width="100%" height="190"></svg>
-        </div>
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" onclick="switchGrowthSub('curve', this)">成長曲線</button>
+        <button class="sub-tab-btn" onclick="switchGrowthSub('visit', this)">看診病歷</button>
+        <button class="sub-tab-btn" onclick="switchGrowthSub('vaccine', this)">疫苗紀錄</button>
       </div>
 
-      <div class="card">
-        <div class="card-title">新增量測紀錄</div>
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <input type="date" id="growthDate" />
-          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
-            <input type="number" step="0.1" id="growthWeight" placeholder="體重 kg" />
-            <input type="number" step="0.1" id="growthHeight" placeholder="身高 cm" />
-            <input type="number" step="0.1" id="growthHead" placeholder="頭圍 cm" />
+      <!-- Sub 1: Curve -->
+      <div id="gsub-curve">
+        <div class="card">
+          <div class="card-title">
+            <span>成長曲線圖</span>
+            <span class="badge-pill" id="growthLatestBadge">尚無紀錄</span>
           </div>
-          <button class="pill-btn" style="width:100%;" onclick="addGrowthRecord()">加入成長紀錄</button>
+          <div class="metric-tabs">
+            <button class="metric-tab active" onclick="setGrowthMetric('weight', this)">體重 (kg)</button>
+            <button class="metric-tab" onclick="setGrowthMetric('height', this)">身高 (cm)</button>
+            <button class="metric-tab" onclick="setGrowthMetric('head', this)">頭圍 (cm)</button>
+          </div>
+          <div class="chart-wrap">
+            <svg id="growthChart" viewBox="0 0 360 185" width="100%" height="185"></svg>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">新增量測紀錄</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <input type="date" id="growthDate" />
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+              <input type="number" step="0.1" id="growthWeight" placeholder="體重 kg" />
+              <input type="number" step="0.1" id="growthHeight" placeholder="身高 cm" />
+              <input type="number" step="0.1" id="growthHead" placeholder="頭圍 cm" />
+            </div>
+            <button class="pill-btn" style="width:100%;" onclick="addGrowthRecord()">加入成長紀錄</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">歷史量測清單</div>
+          <div id="growthList" class="log-list"></div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">歷史量測清單</div>
-        <div id="growthList" class="log-list"></div>
+      <!-- Sub 2: Clinic Visits -->
+      <div id="gsub-visit" class="hidden">
+        <div class="card">
+          <div class="card-title">新增看診紀錄</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <input type="date" id="visitDate" />
+            <input type="text" id="visitClinic" placeholder="診所 / 醫院名稱" />
+            <input type="text" id="visitNote" placeholder="症狀、醫囑或用藥備註…" />
+            <button class="pill-btn" style="width:100%;" onclick="addVisit()">儲存看診紀錄</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">看診歷史</div>
+          <div id="visitList" class="log-list"></div>
+        </div>
+      </div>
+
+      <!-- Sub 3: Vaccines -->
+      <div id="gsub-vaccine" class="hidden">
+        <div class="card">
+          <div class="card-title">新增疫苗預約 / 接種</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <input type="date" id="vacDate" />
+            <input type="text" id="vacName" placeholder="例如：B型肝炎疫苗（第1劑）" />
+            <button class="pill-btn" style="width:100%;" onclick="addVaccine()">加入疫苗清單</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">疫苗管理清單</div>
+          <div id="vacList" class="log-list"></div>
+        </div>
       </div>
     </div>
 
-    <!-- TAB 3: COMPACT AGREEMENT & LEAVE -->
+    <!-- TAB 4: COMPACT AGREEMENT & SETTINGS -->
     <div id="tab-agree" class="hidden">
-      <!-- Slim contract trigger bar -->
       <button class="agree-compact-bar" onclick="openContractDrawer()">
-        <div class="ac-left">
+        <div>
           <span class="ac-title">📄 合約與守則</span>
           <span class="ac-sub" id="compactContractSub">$60,000／預付 $15,000</span>
         </div>
         <span class="ac-tag">詳情 ›</span>
       </button>
 
-      <!-- Compact PTO & Monthly Leave card -->
-      <div class="card" style="padding: 12px 14px; margin-bottom: 10px;">
-        <div class="card-title" style="margin-bottom: 8px; font-size: 13px;">
+      <div class="card" style="padding:12px 14px; margin-bottom:10px;">
+        <div class="card-title" style="margin-bottom:8px; font-size:13px;">
           <span>特休與本月請假</span>
           <span class="badge-pill" id="leaveMonthLabel">12月</span>
         </div>
-        <div class="pto-box" style="padding: 10px 12px; margin-bottom: 8px;">
-          <div class="pto-top" style="margin-bottom: 4px;">
-            <span class="pto-title" style="font-size: 12px;">特休剩餘</span>
-            <span class="pto-val" id="ptoRemainingText" style="font-size: 13px;">未設定</span>
+        <div class="pto-box">
+          <div class="pto-top">
+            <span style="font-weight:700;">保母特休剩餘</span>
+            <span style="font-weight:700; color:var(--accent);" id="ptoRemainingText">未設定</span>
           </div>
-          <div class="pto-bar" style="height: 6px; margin-bottom: 4px;"><div class="pto-fill" id="ptoFill" style="width:0%"></div></div>
-          <div class="pto-meta" style="font-size: 10.5px;">
+          <div class="pto-bar"><div class="pto-fill" id="ptoFill" style="width:0%"></div></div>
+          <div class="pto-meta">
             <span id="ptoTenureText">請點上方合約設定到職日</span>
             <span id="ptoUsedText">已休 0 天</span>
           </div>
         </div>
         <div class="leave-compact-row">
-          <div class="leave-compact-stats">
-            <span>家長<strong id="statParentLeave">0</strong></span>
-            <span>保姆<strong id="statNannyLeave">0</strong></span>
-            <span>特休/調<strong id="statSpecialLeave">0</strong></span>
-          </div>
-          <span style="font-size: 11px; color: var(--muted);">單位：次</span>
+          <div>家長<strong id="statParentLeave">0</strong>保母<strong id="statNannyLeave">0</strong>特休/調<strong id="statSpecialLeave">0</strong></div>
+          <span style="font-size:11px;">次</span>
         </div>
         <div id="leaveHistoryList" class="log-list"></div>
       </div>
 
-      <!-- Subtle backup links -->
       <div class="mini-backup-row">
         <button class="mini-link-btn" onclick="exportBackup()">匯出備份</button>
         <button class="mini-link-btn" onclick="document.getElementById('importFile').click()">匯入還原</button>
@@ -978,19 +633,19 @@
     </div>
   </div>
 
-  <!-- Bottom Nav -->
+  <!-- Bottom Nav (4 Tabs) -->
   <div class="bottom-nav">
     <button class="nav-btn active" id="nav-daily" onclick="switchTab('daily')">
-      <span class="nav-icon">📒</span>
-      <span>日常</span>
+      <span class="nav-icon">📒</span><span>日常</span>
+    </button>
+    <button class="nav-btn" id="nav-analysis" onclick="switchTab('analysis')">
+      <span class="nav-icon">📊</span><span>作息</span>
     </button>
     <button class="nav-btn" id="nav-growth" onclick="switchTab('growth')">
-      <span class="nav-icon">📈</span>
-      <span>成長</span>
+      <span class="nav-icon">🌱</span><span>成長</span>
     </button>
-    <button class="nav-btn" id="nav-agree" onclick="switchTab('agree')" style="padding: 5px 12px; opacity: 0.9;">
-      <span class="nav-icon">📄</span>
-      <span>約定</span>
+    <button class="nav-btn" id="nav-agree" onclick="switchTab('agree')">
+      <span class="nav-icon">📄</span><span>約定</span>
     </button>
   </div>
 
@@ -1003,93 +658,61 @@
       </div>
       <div class="chip-row" id="modalChips"></div>
       <input type="text" id="modalNote" placeholder="補充說明（選填）…" />
-      <button class="pill-btn" style="width:100%; padding:12px; margin-top:12px; font-size:14px;" onclick="submitLog()">儲存記錄</button>
+      <button class="pill-btn" style="width:100%; padding:11px; margin-top:12px; font-size:14px;" onclick="submitLog()">儲存記錄</button>
     </div>
   </div>
 
-  <!-- Contract Drawer Modal -->
+  <!-- Contract Drawer -->
   <div class="modal-backdrop" id="contractBackdrop" onclick="if(event.target===this) closeContractDrawer()">
     <div class="modal-sheet">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h3 style="margin:0; font-size:16px;">托育合約與約定守則</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:16px;">到宅保母合約與守則</h3>
         <button onclick="closeContractDrawer()" style="border:1px solid var(--line); background:var(--sub-bg); border-radius:8px; width:30px; height:30px; cursor:pointer; font-size:16px; color:var(--muted);">×</button>
       </div>
-
       <div class="salary-box">
         <div style="font-size:12px; color:var(--muted);">每月總費用（含三節、年終）</div>
         <div class="salary-num" id="displayTotalSalary">$60,000</div>
         <div class="salary-split">
-          <div class="split-item">
-            <div class="split-val" id="displayPrepaid">$15,000</div>
-            <div class="split-label">預付金額</div>
-          </div>
-          <div class="split-item">
-            <div class="split-val" id="displayGovBase">$45,000</div>
-            <div class="split-label">政府申請基準</div>
-          </div>
-          <div class="split-item">
-            <div class="split-val" id="displayBonusPart">$15,000</div>
-            <div class="split-label">三節與年終</div>
-          </div>
+          <div><div class="split-val" id="displayPrepaid">$15,000</div><div class="split-label">預付金額</div></div>
+          <div><div class="split-val" id="displayGovBase">$45,000</div><div class="split-label">政府申請基準</div></div>
+          <div><div class="split-val" id="displayBonusPart">$15,000</div><div class="split-label">三節與年終</div></div>
         </div>
       </div>
-
-      <div style="margin-bottom:12px;">
+      <div style="margin-bottom:10px;">
         <div style="font-size:12px; color:var(--muted); font-weight:700;">服務包含項目</div>
         <div class="tag-list">
-          <span class="tag">餐費</span>
-          <span class="tag">洗小寶衣服</span>
-          <span class="tag">未來副食品</span>
-          <span class="tag">幫小寶洗澡</span>
-          <span class="tag">聯絡簿</span>
-          <span class="tag">大月齡活動</span>
+          <span class="tag">餐費</span><span class="tag">洗小寶衣服</span><span class="tag">未來副食品</span>
+          <span class="tag">幫小寶洗澡</span><span class="tag">聯絡簿</span><span class="tag">大月齡活動</span>
         </div>
       </div>
-
-      <div style="margin-bottom:14px;">
+      <div style="margin-bottom:12px;">
         <div style="font-size:12px; color:var(--muted); font-weight:700; margin-bottom:4px;">約定守則與資格</div>
-        <div class="rule-item"><span class="rule-num">1</span><div><strong>到府更衣：</strong>到府後會先更換衣物再接觸小寶。</div></div>
+        <div class="rule-item"><span class="rule-num">1</span><div><strong>到宅更衣：</strong>到宅後會先更換衣物再接觸小寶。</div></div>
         <div class="rule-item"><span class="rule-num">2</span><div><strong>監視器同意：</strong>家長端可裝設監視器。</div></div>
         <div class="rule-item"><span class="rule-num">3</span><div><strong>零 3C 原則：</strong>不會給小寶觀看 3C 產品。</div></div>
         <div class="rule-item"><span class="rule-num">4</span><div><strong>特休約定：</strong>滿半年 <strong>3 天</strong>特休；滿一年 <strong>7 天</strong>特休。</div></div>
         <div class="rule-item"><span class="rule-num">5</span><div><strong>良民證與證照：</strong>具備<strong>良民證</strong>；證照持有<strong>泌乳師</strong>、<strong>月嫂</strong>（無其他證照）。</div></div>
       </div>
-
-      <div style="border-top:1px solid var(--line); padding-top:12px;">
+      <div style="border-top:1px solid var(--line); padding-top:10px;">
         <div style="font-size:12px; color:var(--muted); font-weight:700; margin-bottom:8px;">編輯費用與到職日</div>
         <div style="display:flex; flex-direction:column; gap:8px;">
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <div>
-              <div style="font-size:11px; color:var(--muted); margin-bottom:3px;">每月總費用（元）</div>
-              <input type="number" id="inputTotalSalary" />
-            </div>
-            <div>
-              <div style="font-size:11px; color:var(--muted); margin-bottom:3px;">預付金額（元）</div>
-              <input type="number" id="inputPrepaid" />
-            </div>
+            <div><div style="font-size:11px; color:var(--muted); margin-bottom:2px;">每月總費用</div><input type="number" id="inputTotalSalary" /></div>
+            <div><div style="font-size:11px; color:var(--muted); margin-bottom:2px;">預付金額</div><input type="number" id="inputPrepaid" /></div>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <div>
-              <div style="font-size:11px; color:var(--muted); margin-bottom:3px;">政府申請基準（元）</div>
-              <input type="number" id="inputGovBase" />
-            </div>
-            <div>
-              <div style="font-size:11px; color:var(--muted); margin-bottom:3px;">三節與年終差額</div>
-              <input type="number" id="inputBonusPart" disabled style="color:var(--muted);" />
-            </div>
+            <div><div style="font-size:11px; color:var(--muted); margin-bottom:2px;">政府申請基準</div><input type="number" id="inputGovBase" /></div>
+            <div><div style="font-size:11px; color:var(--muted); margin-bottom:2px;">三節與年終差額</div><input type="number" id="inputBonusPart" disabled style="color:var(--muted);" /></div>
           </div>
-          <div>
-            <div style="font-size:11px; color:var(--muted); margin-bottom:3px;">到職日（開始托育日，計算特休用）</div>
-            <input type="date" id="inputStartDate" />
-          </div>
-          <button class="pill-btn" style="width:100%; margin-top:4px;" onclick="saveAgreement()">更新設定</button>
+          <div><div style="font-size:11px; color:var(--muted); margin-bottom:2px;">到職日（計算特休用）</div><input type="date" id="inputStartDate" /></div>
+          <button class="pill-btn" style="width:100%;" onclick="saveAgreement()">更新設定</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'nanny_app_mature_v6';
+    const STORAGE_KEY = 'nanny_app_mature_v8';
     const MOODS = [
       { id: 'happy', emoji: '😊', label: '精神佳' },
       { id: 'good', emoji: '🙂', label: '穩定' },
@@ -1101,53 +724,41 @@
     const QUICK_CONFIG = {
       milk: { title: '喝奶記錄', icon: '🍼', chips: ['120 ml', '150 ml', '180 ml', '210 ml', '親餵'] },
       diaper: { title: '更換尿布', icon: '🧻', chips: ['尿尿', '便便(正常)', '便便(軟)', '便便(稀)', '尿尿+便便'] },
-      sleep: { title: '小睡記錄', icon: '🌙', chips: ['開始小睡', '起床了', '睡了30分鐘', '睡了1小時', '睡了2小時'] },
+      sleep: { title: '睡眠記錄', icon: '🌙', chips: ['開始小睡', '起床了', '睡了30分鐘', '睡了1小時', '睡了2小時'] },
+      temp: { title: '體溫記錄', icon: '🌡️', chips: ['36.5°C', '36.8°C', '37.0°C', '37.5°C', '38.0°C 發燒'] },
+      med: { title: '餵藥 / 保健', icon: '💊', chips: ['已餵處方藥', '維他命 D3', '益生菌', '擦屁屁膏'] },
+      bath: { title: '洗澡記錄', icon: '🛁', chips: ['已洗澡', '擦澡', '洗頭'] },
       food: { title: '副食品 / 點心', icon: '🥣', chips: ['全部吃完', '吃一半', '少量進食', '水果點心', '喝水'] },
-      med: { title: '體溫 / 用藥', icon: '🌡️', chips: ['36.5°C', '37.0°C', '37.5°C', '38.0°C 發燒', '已餵藥'] },
-      leave: { title: '請假 / 特休 / 調休', icon: '📅', chips: ['家長請假(半天)', '家長請假(全天)', '保姆請假(全天)', '保姆特休(半年3天/年7天)', '調休/補班', '國定假日停托'] }
+      sym: { title: '症狀 / 異常', icon: '📋', chips: ['紅屁屁', '溢奶/吐奶', '流鼻水', '咳嗽', '起疹子'] },
+      leave: { title: '請假 / 特休 / 調休', icon: '📅', chips: ['家長請假(半天)', '家長請假(全天)', '保母請假(全天)', '保母特休(半年3天/年7天)', '調休/補班', '國定假日停托'] }
     };
 
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
       theme: 'light',
+      handover: '',
       days: {},
       growth: [],
+      visits: [],
+      vaccines: [],
       checklist: [
         { text: '尿布即將用罄，請協助補充', done: false },
         { text: '小寶換洗衣物', done: true }
       ],
-      agreement: {
-        totalSalary: 60000,
-        prepaid: 15000,
-        govBase: 45000,
-        startDate: ''
-      }
+      agreement: { totalSalary: 60000, prepaid: 15000, govBase: 45000, startDate: '' }
     };
 
     const today = new Date();
-    let viewYear = today.getFullYear();
-    let viewMonth = today.getMonth();
     let selectedDateStr = formatDate(today.getFullYear(), today.getMonth(), today.getDate());
     let activeModalType = null;
     let selectedChip = '';
     let currentGrowthMetric = 'weight';
+    let timerSeconds = 0, timerInterval = null, timerSide = '左側親餵';
 
-    // Feeding Timer state
-    let timerSeconds = 0;
-    let timerInterval = null;
-    let timerSide = '左側親餵';
-
-    function formatDate(y, m, d) {
-      return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
+    function formatDate(y, m, d) { return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`; }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
     function showToast(msg) {
       const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
+      t.textContent = msg; t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 1800);
     }
 
@@ -1156,601 +767,361 @@
       document.body.classList.toggle('dark', isDark);
       document.getElementById('themeToggle').textContent = isDark ? '☀️' : '🌙';
     }
+    function toggleTheme() { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); renderGrowthChart(); }
 
-    function toggleTheme() {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      saveState();
-      applyTheme();
-      renderGrowthChart();
-    }
+    function saveHandover() { state.handover = document.getElementById('handoverInput').value; saveState(); }
+    function getDayData(dateStr) { if (!state.days[dateStr]) state.days[dateStr] = { logs: [], mood: '', highlight: '' }; return state.days[dateStr]; }
 
-    // Timer functions
+    // Timer
     function setTimerSide(side, btn) {
       timerSide = side;
       document.querySelectorAll('.side-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('timerSideBadge').textContent = side;
     }
-
     function updateTimerDisplay() {
-      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
-      const s = String(timerSeconds % 60).padStart(2, '0');
-      document.getElementById('timerDigits').textContent = `${m}:${s}`;
+      document.getElementById('timerDigits').textContent = `${String(Math.floor(timerSeconds/60)).padStart(2,'0')}:${String(timerSeconds%60).padStart(2,'0')}`;
     }
-
     function toggleTimer() {
       const btn = document.getElementById('timerStartBtn');
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-        btn.textContent = '繼續';
-      } else {
-        timerInterval = setInterval(() => {
-          timerSeconds++;
-          updateTimerDisplay();
-        }, 1000);
-        btn.textContent = '暫停';
-      }
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.textContent = '繼續'; }
+      else { timerInterval = setInterval(() => { timerSeconds++; updateTimerDisplay(); }, 1000); btn.textContent = '暫停'; }
     }
-
     function resetTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-      timerSeconds = 0;
-      updateTimerDisplay();
-      document.getElementById('timerStartBtn').textContent = '開始';
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      timerSeconds = 0; updateTimerDisplay(); document.getElementById('timerStartBtn').textContent = '開始';
     }
-
     function saveTimerToLog() {
-      if (timerSeconds < 1) {
-        showToast('請先開始計時');
-        return;
-      }
-      const m = Math.floor(timerSeconds / 60);
-      const s = timerSeconds % 60;
+      if (timerSeconds < 1) { showToast('請先開始計時'); return; }
+      const m = Math.floor(timerSeconds / 60), s = timerSeconds % 60;
       const dur = m > 0 ? `${m}分${s}秒` : `${s}秒`;
       const now = new Date();
-      const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      getDayData(selectedDateStr).logs.unshift({
-        type: 'milk',
-        icon: '🍼',
-        time,
-        text: `${timerSide}（${dur}）`
-      });
-      saveState();
-      resetTimer();
-      renderLogs();
-      renderCalendar();
-      showToast('已將餵奶計時寫入紀錄');
-    }
-
-    function getDayData(dateStr) {
-      if (!state.days[dateStr]) {
-        state.days[dateStr] = { logs: [], mood: '', highlight: '' };
-      }
-      return state.days[dateStr];
+      const time = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      getDayData(selectedDateStr).logs.unshift({ type: 'milk', icon: '🍼', time, text: `${timerSide}（${dur}）` });
+      saveState(); resetTimer(); renderDaily(); showToast('已寫入餵奶紀錄');
     }
 
     function renderAll() {
       applyTheme();
       const parts = selectedDateStr.split('-');
       document.getElementById('selectedDateBadge').textContent = `${Number(parts[1])}/${Number(parts[2])}`;
+      document.getElementById('handoverInput').value = state.handover || '';
       document.getElementById('growthDate').value = selectedDateStr;
-      renderCalendar();
-      renderMood();
-      renderLogs();
-      renderHighlight();
-      renderChecklist();
-      renderGrowth();
-      renderAgreement();
-      renderLeaveSummary();
+      document.getElementById('visitDate').value = selectedDateStr;
+      document.getElementById('vacDate').value = selectedDateStr;
+      renderDaily(); renderAnalysis(); renderGrowth(); renderVisits(); renderVaccines(); renderAgreement(); renderLeaveSummary();
     }
 
-    function renderCalendar() {
-      document.getElementById('calTitle').textContent = `${viewYear}年 ${viewMonth + 1}月`;
-      const grid = document.getElementById('calGrid');
-      grid.innerHTML = '';
-      ['日','一','二','三','四','五','六'].forEach(w => {
-        const el = document.createElement('div');
-        el.className = 'cal-weekday';
-        el.textContent = w;
-        grid.appendChild(el);
+    function renderDaily() {
+      const data = getDayData(selectedDateStr);
+      let milkMl = 0, milkCnt = 0, diaperCnt = 0, poopCnt = 0;
+      data.logs.forEach(l => {
+        if (l.type === 'milk') { milkCnt++; const m = l.text.match(/(\d+)\s*ml/i); if (m) milkMl += Number(m[1]); }
+        if (l.type === 'diaper') { diaperCnt++; if (l.text.includes('便便')) poopCnt++; }
       });
-      const firstDay = new Date(viewYear, viewMonth, 1).getDay();
-      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-      for (let i = 0; i < firstDay; i++) {
-        const empty = document.createElement('div');
-        empty.className = 'cal-day empty';
-        grid.appendChild(empty);
-      }
-      const todayStr = formatDate(today.getFullYear(), today.getMonth(), today.getDate());
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dStr = formatDate(viewYear, viewMonth, d);
-        const cell = document.createElement('div');
-        cell.className = 'cal-day';
-        if (dStr === todayStr) cell.classList.add('today');
-        if (dStr === selectedDateStr) cell.classList.add('selected');
-        cell.innerHTML = `<span>${d}</span>`;
-        const dots = document.createElement('div');
-        dots.className = 'cal-dots';
-        const data = state.days[dStr];
-        if (data && data.logs && data.logs.length > 0) {
-          const hasNormal = data.logs.some(l => l.type !== 'med' && l.type !== 'leave');
-          const hasMed = data.logs.some(l => l.type === 'med');
-          const hasLeave = data.logs.some(l => l.type === 'leave');
-          if (hasNormal) dots.innerHTML += `<span class="dot dot-log"></span>`;
-          if (hasMed) dots.innerHTML += `<span class="dot dot-med"></span>`;
-          if (hasLeave) dots.innerHTML += `<span class="dot dot-leave"></span>`;
-        }
-        cell.appendChild(dots);
-        cell.onclick = () => {
-          selectedDateStr = dStr;
-          renderAll();
-        };
-        grid.appendChild(cell);
-      }
-    }
+      document.getElementById('tileMilk').textContent = `${milkMl} ml`;
+      document.getElementById('tileMilkCount').textContent = `${milkCnt} 次`;
+      document.getElementById('tileDiaper').textContent = `${diaperCnt} 次`;
+      document.getElementById('tilePoop').textContent = `便便 ${poopCnt}`;
+      const moodObj = MOODS.find(m => m.id === data.mood);
+      document.getElementById('tileMood').textContent = moodObj ? moodObj.label : '未標記';
+      document.getElementById('tileLogTotal').textContent = `共 ${data.logs.length} 筆`;
 
-    function changeMonth(delta) {
-      viewMonth += delta;
-      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
-      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
-      renderCalendar();
-      renderLeaveSummary();
-    }
-
-    function renderMood() {
       const row = document.getElementById('moodRow');
-      const current = getDayData(selectedDateStr).mood;
       row.innerHTML = '';
       MOODS.forEach(m => {
         const btn = document.createElement('button');
-        btn.className = 'mood-btn' + (current === m.id ? ' active' : '');
+        btn.className = 'mood-btn' + (data.mood === m.id ? ' active' : '');
         btn.innerHTML = `<span class="emoji">${m.emoji}</span><span>${m.label}</span>`;
-        btn.onclick = () => {
-          getDayData(selectedDateStr).mood = m.id;
-          saveState();
-          renderMood();
-          showToast(`狀態已標記為「${m.label}」`);
-        };
+        btn.onclick = () => { getDayData(selectedDateStr).mood = m.id; saveState(); renderDaily(); };
         row.appendChild(btn);
       });
-    }
 
-    function renderLogs() {
       const list = document.getElementById('logList');
-      const logs = getDayData(selectedDateStr).logs;
-      let totalMilk = 0;
-      let diaperCount = 0;
-      logs.forEach(l => {
-        if (l.type === 'milk') {
-          const m = l.text.match(/(\d+)\s*ml/i);
-          if (m) totalMilk += Number(m[1]);
-        }
-        if (l.type === 'diaper') diaperCount++;
-      });
-      document.getElementById('sumMilk').textContent = `${totalMilk} ml`;
-      document.getElementById('sumDiaper').textContent = `${diaperCount} 次`;
-      document.getElementById('sumLogCount').textContent = `${logs.length} 筆`;
-
-      if (logs.length === 0) {
-        list.innerHTML = `<div class="empty-state">今日尚無記錄</div>`;
-        return;
-      }
-      list.innerHTML = '';
-      logs.forEach((l, idx) => {
-        const item = document.createElement('div');
-        item.className = 'log-item' + (l.type === 'leave' ? ' is-leave' : '');
-        item.innerHTML = `
-          <div class="log-left">
-            <span class="log-time">${l.time}</span>
-            <span class="log-icon">${l.icon}</span>
-            <span class="log-text">${l.text}</span>
-          </div>
-          <button class="del-btn" onclick="deleteLog(${idx})">×</button>
-        `;
-        list.appendChild(item);
-      });
+      if (data.logs.length === 0) list.innerHTML = `<div class="empty-state">今日尚無記錄</div>`;
+      else list.innerHTML = data.logs.map((l, i) => `
+        <div class="log-item ${l.type === 'leave' ? 'is-leave' : ''}">
+          <div class="log-left"><span class="log-time">${l.time}</span><span>${l.icon}</span><span>${l.text}</span></div>
+          <button class="del-btn" onclick="deleteLog(${i})">×</button>
+        </div>`).join('');
+      document.getElementById('highlightInput').value = data.highlight || '';
     }
+
+    function deleteLog(i) { getDayData(selectedDateStr).logs.splice(i, 1); saveState(); renderDaily(); renderAnalysis(); renderLeaveSummary(); }
+    function saveHighlight() { getDayData(selectedDateStr).highlight = document.getElementById('highlightInput').value; saveState(); }
 
     function copyDailyReport() {
       const data = getDayData(selectedDateStr);
       const parts = selectedDateStr.split('-');
-      const dateLabel = `${Number(parts[1])}/${Number(parts[2])}`;
       const moodObj = MOODS.find(m => m.id === data.mood);
-      const totalMilk = data.logs.reduce((sum, l) => {
-        if (l.type !== 'milk') return sum;
-        const m = l.text.match(/(\d+)\s*ml/i);
-        return sum + (m ? Number(m[1]) : 0);
-      }, 0);
-      const diaperCount = data.logs.filter(l => l.type === 'diaper').length;
-
-      let lines = [`【小寶日報 ${dateLabel}】`];
+      const milkMl = data.logs.reduce((s, l) => s + (l.type === 'milk' && l.text.match(/(\d+)\s*ml/i) ? Number(l.text.match(/(\d+)\s*ml/i)[1]) : 0), 0);
+      const diaperCnt = data.logs.filter(l => l.type === 'diaper').length;
+      const lines = [`【小寶日報 ${Number(parts[1])}/${Number(parts[2])}】`];
       if (moodObj) lines.push(`狀態：${moodObj.label}`);
-      lines.push(`統計：奶量 ${totalMilk} ml｜尿布 ${diaperCount} 次｜共 ${data.logs.length} 筆`);
-      if (data.logs.length > 0) {
-        lines.push('— 作息紀錄 —');
-        data.logs.slice().reverse().forEach(l => {
-          lines.push(`${l.time} ${l.icon} ${l.text}`);
-        });
+      lines.push(`統計：奶量 ${milkMl} ml｜尿布 ${diaperCnt} 次｜共 ${data.logs.length} 筆`);
+      if (data.logs.length) { lines.push('— 作息紀錄 —'); data.logs.slice().reverse().forEach(l => lines.push(`${l.time} ${l.icon} ${l.text}`)); }
+      if (data.highlight && data.highlight.trim()) lines.push(`備註：${data.highlight.trim()}`);
+      const text = lines.join('
+');
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => showToast('已複製日報，可貼到 LINE'));
+      else { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('已複製日報'); }
+    }
+
+    function renderAnalysis() {
+      // 24h bar
+      const track = document.getElementById('tlTrack');
+      const parts = selectedDateStr.split('-');
+      document.getElementById('tlDateBadge').textContent = `${Number(parts[1])}/${Number(parts[2])}`;
+      track.innerHTML = `<div class="tl-grid-line" style="left:25%"></div><div class="tl-grid-line" style="left:50%"></div><div class="tl-grid-line" style="left:75%"></div>`;
+      (getDayData(selectedDateStr).logs || []).forEach(l => {
+        const [hh, mm] = (l.time || '12:00').split(':').map(Number);
+        const pct = Math.min(98, Math.max(2, ((hh * 60 + mm) / 1440) * 100));
+        let cls = 'tl-sleep';
+        if (l.type === 'milk' || l.type === 'food') cls = 'tl-milk';
+        else if (l.type === 'diaper') cls = 'tl-diaper';
+        else if (l.type === 'temp' || l.type === 'med' || l.type === 'sym') cls = 'tl-med';
+        const dot = document.createElement('div');
+        dot.className = `tl-dot ${cls}`; dot.style.left = `${pct}%`; dot.title = `${l.time} ${l.text}`;
+        track.appendChild(dot);
+      });
+
+      // 7-day milk chart
+      const chart = document.getElementById('milkTrendChart');
+      const days7 = [];
+      let sum7 = 0, activeDays = 0;
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(today); d.setDate(today.getDate() - i);
+        const dStr = formatDate(d.getFullYear(), d.getMonth(), d.getDate());
+        const logs = (state.days[dStr] && state.days[dStr].logs) || [];
+        const ml = logs.reduce((s, l) => s + (l.type === 'milk' && l.text.match(/(\d+)\s*ml/i) ? Number(l.text.match(/(\d+)\s*ml/i)[1]) : 0), 0);
+        if (ml > 0) { sum7 += ml; activeDays++; }
+        days7.push({ lbl: i === 0 ? '今天' : `${d.getMonth()+1}/${d.getDate()}`, ml, isToday: i === 0 });
       }
-      if (data.highlight && data.highlight.trim()) {
-        lines.push(`備註：${data.highlight.trim()}`);
-      }
-      const text = lines.join('\n');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast('已複製今日日報，可直接貼到 LINE'));
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast('已複製今日日報，可直接貼到 LINE');
-      }
-    }
+      const maxMl = Math.max(300, ...days7.map(x => x.ml));
+      document.getElementById('avgMilkBadge').textContent = `日均 ${activeDays ? Math.round(sum7/activeDays) : 0} ml`;
+      chart.innerHTML = days7.map(x => `
+        <div class="bar-col">
+          <div class="bar-val">${x.ml || ''}</div>
+          <div class="bar-fill ${x.isToday ? 'today' : ''}" style="height:${Math.round((x.ml/maxMl)*72)}px"></div>
+          <div class="bar-lbl">${x.lbl}</div>
+        </div>`).join('');
 
-    function deleteLog(idx) {
-      getDayData(selectedDateStr).logs.splice(idx, 1);
-      saveState();
-      renderLogs();
-      renderCalendar();
-      renderLeaveSummary();
-    }
-
-    function renderHighlight() {
-      document.getElementById('highlightInput').value = getDayData(selectedDateStr).highlight || '';
-    }
-
-    function saveHighlight() {
-      getDayData(selectedDateStr).highlight = document.getElementById('highlightInput').value;
-      saveState();
-    }
-
-    function renderChecklist() {
-      const container = document.getElementById('checklist');
-      container.innerHTML = '';
-      state.checklist.forEach((item, idx) => {
-        const row = document.createElement('div');
-        row.className = 'checklist-item';
-        row.innerHTML = `
-          <label class="checklist-label">
-            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCheck(${idx})" />
-            <span class="${item.done ? 'done-text' : ''}">${item.text}</span>
+      // Checklist
+      const c = document.getElementById('checklist');
+      c.innerHTML = state.checklist.map((it, idx) => `
+        <div class="log-item" style="padding:7px 10px;">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <input type="checkbox" ${it.done ? 'checked' : ''} onchange="toggleCheck(${idx})" />
+            <span style="${it.done ? 'text-decoration:line-through; color:var(--muted);' : ''}">${it.text}</span>
           </label>
           <button class="del-btn" onclick="removeCheck(${idx})">×</button>
-        `;
-        container.appendChild(row);
-      });
+        </div>`).join('');
     }
-
-    function toggleCheck(idx) {
-      state.checklist[idx].done = !state.checklist[idx].done;
-      saveState();
-      renderChecklist();
-    }
-
-    function removeCheck(idx) {
-      state.checklist.splice(idx, 1);
-      saveState();
-      renderChecklist();
-    }
-
+    function toggleCheck(i) { state.checklist[i].done = !state.checklist[i].done; saveState(); renderAnalysis(); }
+    function removeCheck(i) { state.checklist.splice(i, 1); saveState(); renderAnalysis(); }
     function addCheckItem() {
-      const input = document.getElementById('newCheckItem');
-      const val = input.value.trim();
-      if (!val) return;
-      state.checklist.push({ text: val, done: false });
-      input.value = '';
-      saveState();
-      renderChecklist();
-      showToast('已新增提醒項目');
+      const inp = document.getElementById('newCheckItem'), val = inp.value.trim();
+      if (!val) return; state.checklist.push({ text: val, done: false }); inp.value = ''; saveState(); renderAnalysis();
     }
 
-    // Growth Curve
-    function setGrowthMetric(metric, btn) {
-      currentGrowthMetric = metric;
-      document.querySelectorAll('.metric-tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderGrowthChart();
+    // Growth Sub-tabs
+    function switchGrowthSub(sub, btn) {
+      document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+      document.getElementById('gsub-curve').classList.toggle('hidden', sub !== 'curve');
+      document.getElementById('gsub-visit').classList.toggle('hidden', sub !== 'visit');
+      document.getElementById('gsub-vaccine').classList.toggle('hidden', sub !== 'vaccine');
     }
 
+    function setGrowthMetric(m, btn) { currentGrowthMetric = m; document.querySelectorAll('.metric-tab').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderGrowthChart(); }
     function addGrowthRecord() {
       const date = document.getElementById('growthDate').value || selectedDateStr;
       const weight = parseFloat(document.getElementById('growthWeight').value) || null;
       const height = parseFloat(document.getElementById('growthHeight').value) || null;
       const head = parseFloat(document.getElementById('growthHead').value) || null;
-      if (!weight && !height && !head) {
-        showToast('請至少填寫一項量測數值');
-        return;
-      }
-      state.growth = state.growth || [];
-      state.growth.push({ date, weight, height, head });
-      state.growth.sort((a, b) => a.date.localeCompare(b.date));
-      saveState();
-      document.getElementById('growthWeight').value = '';
-      document.getElementById('growthHeight').value = '';
-      document.getElementById('growthHead').value = '';
-      renderGrowth();
-      showToast('已新增成長紀錄');
+      if (!weight && !height && !head) { showToast('請至少填寫一項數值'); return; }
+      state.growth.push({ date, weight, height, head }); state.growth.sort((a,b) => a.date.localeCompare(b.date)); saveState();
+      document.getElementById('growthWeight').value = ''; document.getElementById('growthHeight').value = ''; document.getElementById('growthHead').value = '';
+      renderGrowth(); showToast('已新增成長紀錄');
     }
-
-    function deleteGrowth(idx) {
-      state.growth.splice(idx, 1);
-      saveState();
-      renderGrowth();
-    }
-
+    function deleteGrowth(i) { state.growth.splice(i, 1); saveState(); renderGrowth(); }
     function renderGrowth() {
-      const list = document.getElementById('growthList');
-      const records = state.growth || [];
-      if (records.length === 0) {
-        document.getElementById('growthLatestBadge').textContent = '尚無紀錄';
-        list.innerHTML = `<div class="empty-state">尚未輸入身高、體重或頭圍紀錄</div>`;
-      } else {
-        const last = records[records.length - 1];
-        const parts = [];
-        if (last.weight) parts.push(`${last.weight}kg`);
-        if (last.height) parts.push(`${last.height}cm`);
-        document.getElementById('growthLatestBadge').textContent = parts.join(' / ') || '已紀錄';
-        list.innerHTML = records.slice().reverse().map((r, rIdx) => {
-          const origIdx = records.length - 1 - rIdx;
-          const desc = [
-            r.weight ? `體重 ${r.weight}kg` : '',
-            r.height ? `身高 ${r.height}cm` : '',
-            r.head ? `頭圍 ${r.head}cm` : ''
-          ].filter(Boolean).join('｜');
-          return `
-            <div class="log-item">
-              <div class="log-left">
-                <span class="log-time">${r.date.slice(5).replace('-', '/')}</span>
-                <span class="log-text">${desc}</span>
-              </div>
-              <button class="del-btn" onclick="deleteGrowth(${origIdx})">×</button>
-            </div>
-          `;
+      const list = document.getElementById('growthList'), recs = state.growth || [];
+      if (!recs.length) { document.getElementById('growthLatestBadge').textContent = '尚無紀錄'; list.innerHTML = `<div class="empty-state">尚未輸入身高、體重或頭圍</div>`; }
+      else {
+        const last = recs[recs.length-1];
+        document.getElementById('growthLatestBadge').textContent = [last.weight && `${last.weight}kg`, last.height && `${last.height}cm`].filter(Boolean).join(' / ') || '已紀錄';
+        list.innerHTML = recs.slice().reverse().map((r, ri) => {
+          const oi = recs.length - 1 - ri;
+          const desc = [r.weight && `體重 ${r.weight}kg`, r.height && `身高 ${r.height}cm`, r.head && `頭圍 ${r.head}cm`].filter(Boolean).join('｜');
+          return `<div class="log-item"><div class="log-left"><span class="log-time">${r.date.slice(5).replace('-','/')}</span><span>${desc}</span></div><button class="del-btn" onclick="deleteGrowth(${oi})">×</button></div>`;
         }).join('');
       }
       renderGrowthChart();
     }
-
     function renderGrowthChart() {
       const svg = document.getElementById('growthChart');
-      const records = (state.growth || []).filter(r => r[currentGrowthMetric] != null);
+      const recs = (state.growth || []).filter(r => r[currentGrowthMetric] != null);
       const isDark = document.body.classList.contains('dark');
-      const lineColor = isDark ? '#8FA897' : '#3D5245';
-      const gridColor = isDark ? '#343732' : '#E2DDD5';
-      const textColor = isDark ? '#9E9990' : '#787269';
-
-      if (records.length === 0) {
-        svg.innerHTML = `<text x="180" y="95" text-anchor="middle" fill="${textColor}" font-size="13">尚無${currentGrowthMetric === 'weight' ? '體重' : currentGrowthMetric === 'height' ? '身高' : '頭圍'}資料</text>`;
-        return;
-      }
-
-      const vals = records.map(r => r[currentGrowthMetric]);
-      const minV = Math.min(...vals);
-      const maxV = Math.max(...vals);
-      const pad = Math.max(0.5, (maxV - minV) * 0.25);
-      const yMin = minV - pad;
-      const yMax = maxV + pad;
-      const W = 360, H = 190, L = 40, R = 20, T = 20, B = 32;
-      const plotW = W - L - R;
-      const plotH = H - T - B;
-
-      const xPos = (i) => records.length === 1 ? L + plotW / 2 : L + (i / (records.length - 1)) * plotW;
-      const yPos = (v) => T + plotH - ((v - yMin) / (yMax - yMin)) * plotH;
-
+      const lineC = isDark ? '#8FA897' : '#3D5245', gridC = isDark ? '#343732' : '#E2DDD5', txtC = isDark ? '#9E9990' : '#787269';
+      if (!recs.length) { svg.innerHTML = `<text x="180" y="92" text-anchor="middle" fill="${txtC}" font-size="13">尚無資料</text>`; return; }
+      const vals = recs.map(r => r[currentGrowthMetric]);
+      const minV = Math.min(...vals), maxV = Math.max(...vals), pad = Math.max(0.5, (maxV - minV) * 0.25);
+      const yMin = minV - pad, yMax = maxV + pad, W = 360, H = 185, L = 38, R = 18, T = 20, B = 30;
+      const pW = W - L - R, pH = H - T - B;
+      const x = i => recs.length === 1 ? L + pW/2 : L + (i/(recs.length-1))*pW;
+      const y = v => T + pH - ((v - yMin)/(yMax - yMin))*pH;
       let html = '';
       for (let g = 0; g <= 2; g++) {
-        const y = T + (g / 2) * plotH;
-        const val = (yMax - (g / 2) * (yMax - yMin)).toFixed(1);
-        html += `<line x1="${L}" y1="${y}" x2="${W - R}" y2="${y}" stroke="${gridColor}" stroke-dasharray="3 3" />`;
-        html += `<text x="${L - 6}" y="${y + 4}" text-anchor="end" fill="${textColor}" font-size="10">${val}</text>`;
+        const yy = T + (g/2)*pH;
+        html += `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="${gridC}" stroke-dasharray="3 3"/>`;
+        html += `<text x="${L-6}" y="${yy+4}" text-anchor="end" fill="${txtC}" font-size="10">${(yMax-(g/2)*(yMax-yMin)).toFixed(1)}</text>`;
       }
-
-      if (records.length > 1) {
-        const pts = records.map((r, i) => `${xPos(i)},${yPos(r[currentGrowthMetric])}`).join(' ');
-        html += `<polyline fill="none" stroke="${lineColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />`;
-      }
-
-      records.forEach((r, i) => {
-        const cx = xPos(i);
-        const cy = yPos(r[currentGrowthMetric]);
-        html += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${lineColor}" />`;
-        html += `<text x="${cx}" y="${cy - 9}" text-anchor="middle" fill="${textColor}" font-size="10">${r[currentGrowthMetric]}</text>`;
-        html += `<text x="${cx}" y="${H - 10}" text-anchor="middle" fill="${textColor}" font-size="9.5">${r.date.slice(5).replace('-', '/')}</text>`;
+      if (recs.length > 1) html += `<polyline fill="none" stroke="${lineC}" stroke-width="2.5" points="${recs.map((r,i)=>`${x(i)},${y(r[currentGrowthMetric])}`).join(' ')}"/>`;
+      recs.forEach((r,i) => {
+        const cx = x(i), cy = y(r[currentGrowthMetric]);
+        html += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${lineC}"/><text x="${cx}" y="${cy-8}" text-anchor="middle" fill="${txtC}" font-size="10">${r[currentGrowthMetric]}</text><text x="${cx}" y="${H-10}" text-anchor="middle" fill="${txtC}" font-size="9.5">${r.date.slice(5).replace('-','/')}</text>`;
       });
       svg.innerHTML = html;
     }
 
+    // Visits & Vaccines
+    function addVisit() {
+      const date = document.getElementById('visitDate').value || selectedDateStr;
+      const clinic = document.getElementById('visitClinic').value.trim();
+      const note = document.getElementById('visitNote').value.trim();
+      if (!clinic && !note) { showToast('請填寫診所或備註'); return; }
+      state.visits.unshift({ date, clinic: clinic || '看診', note }); saveState();
+      document.getElementById('visitClinic').value = ''; document.getElementById('visitNote').value = '';
+      renderVisits(); showToast('已儲存看診紀錄');
+    }
+    function deleteVisit(i) { state.visits.splice(i,1); saveState(); renderVisits(); }
+    function renderVisits() {
+      const list = document.getElementById('visitList');
+      if (!state.visits.length) list.innerHTML = `<div class="empty-state">尚無看診紀錄</div>`;
+      else list.innerHTML = state.visits.map((v,i) => `<div class="log-item"><div class="log-left"><span class="log-time">${v.date.slice(5).replace('-','/')}</span><span><strong>${v.clinic}</strong> ${v.note ? '· '+v.note : ''}</span></div><button class="del-btn" onclick="deleteVisit(${i})">×</button></div>`).join('');
+    }
+
+    function addVaccine() {
+      const date = document.getElementById('vacDate').value || selectedDateStr;
+      const name = document.getElementById('vacName').value.trim();
+      if (!name) { showToast('請填寫疫苗名稱'); return; }
+      state.vaccines.push({ date, name, done: false }); state.vaccines.sort((a,b) => a.date.localeCompare(b.date)); saveState();
+      document.getElementById('vacName').value = ''; renderVaccines(); showToast('已加入疫苗清單');
+    }
+    function toggleVac(i) { state.vaccines[i].done = !state.vaccines[i].done; saveState(); renderVaccines(); }
+    function deleteVac(i) { state.vaccines.splice(i,1); saveState(); renderVaccines(); }
+    function renderVaccines() {
+      const list = document.getElementById('vacList');
+      if (!state.vaccines.length) list.innerHTML = `<div class="empty-state">尚無疫苗紀錄</div>`;
+      else list.innerHTML = state.vaccines.map((v,i) => `<div class="log-item"><label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" ${v.done?'checked':''} onchange="toggleVac(${i})"/><span style="${v.done?'text-decoration:line-through;color:var(--muted);':''}">${v.date.slice(5).replace('-','/')} · ${v.name}</span></label><button class="del-btn" onclick="deleteVac(${i})">×</button></div>`).join('');
+    }
+
     // Modal & Drawer
     function openModal(type) {
-      activeModalType = type;
-      const cfg = QUICK_CONFIG[type];
+      activeModalType = type; const cfg = QUICK_CONFIG[type];
       document.getElementById('modalTitle').textContent = cfg.title;
       document.getElementById('modalNote').value = '';
-      const chipsDiv = document.getElementById('modalChips');
-      chipsDiv.innerHTML = '';
+      const chipsDiv = document.getElementById('modalChips'); chipsDiv.innerHTML = '';
       selectedChip = cfg.chips[0];
-      cfg.chips.forEach((c, i) => {
-        const btn = document.createElement('button');
-        btn.className = 'chip' + (i === 0 ? ' selected' : '');
-        btn.textContent = c;
-        btn.onclick = () => {
-          document.querySelectorAll('#modalChips .chip').forEach(el => el.classList.remove('selected'));
-          btn.classList.add('selected');
-          selectedChip = c;
-        };
-        chipsDiv.appendChild(btn);
+      cfg.chips.forEach((c,i) => {
+        const b = document.createElement('button'); b.className = 'chip' + (i===0?' selected':''); b.textContent = c;
+        b.onclick = () => { document.querySelectorAll('#modalChips .chip').forEach(el => el.classList.remove('selected')); b.classList.add('selected'); selectedChip = c; };
+        chipsDiv.appendChild(b);
       });
       document.getElementById('modalBackdrop').classList.add('show');
     }
-
-    function closeModal() {
-      document.getElementById('modalBackdrop').classList.remove('show');
-    }
-
-    function openContractDrawer() {
-      document.getElementById('contractBackdrop').classList.add('show');
-    }
-
-    function closeContractDrawer() {
-      document.getElementById('contractBackdrop').classList.remove('show');
-    }
+    function closeModal() { document.getElementById('modalBackdrop').classList.remove('show'); }
+    function openContractDrawer() { document.getElementById('contractBackdrop').classList.add('show'); }
+    function closeContractDrawer() { document.getElementById('contractBackdrop').classList.remove('show'); }
 
     function submitLog() {
-      const cfg = QUICK_CONFIG[activeModalType];
-      const note = document.getElementById('modalNote').value.trim();
-      const now = new Date();
-      const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      const text = note ? `${selectedChip}（${note}）` : selectedChip;
-      getDayData(selectedDateStr).logs.unshift({
-        type: activeModalType,
-        icon: cfg.icon,
-        time,
-        text
-      });
-      saveState();
-      closeModal();
-      renderLogs();
-      renderCalendar();
-      renderLeaveSummary();
-      showToast(activeModalType === 'leave' ? '已登記請假 / 特休' : '已儲存記錄');
+      const cfg = QUICK_CONFIG[activeModalType], note = document.getElementById('modalNote').value.trim();
+      const now = new Date(), time = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      getDayData(selectedDateStr).logs.unshift({ type: activeModalType, icon: cfg.icon, time, text: note ? `${selectedChip}（${note}）` : selectedChip });
+      saveState(); closeModal(); renderDaily(); renderAnalysis(); renderLeaveSummary(); showToast('已儲存記錄');
     }
 
     function renderLeaveSummary() {
-      const prefix = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-`;
-      document.getElementById('leaveMonthLabel').textContent = `${viewMonth + 1}月`;
-      let parentCount = 0, nannyCount = 0, specialCount = 0;
-      let totalPtoUsed = 0;
-      const items = [];
+      const prefix = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-`;
+      document.getElementById('leaveMonthLabel').textContent = `${today.getMonth()+1}月`;
+      let pCnt = 0, nCnt = 0, sCnt = 0, ptoUsed = 0; const items = [];
       Object.keys(state.days).sort().reverse().forEach(dStr => {
-        const logs = state.days[dStr].logs || [];
-        logs.forEach(l => {
+        (state.days[dStr].logs || []).forEach(l => {
           if (l.type === 'leave') {
-            if (l.text.includes('保姆特休')) totalPtoUsed++;
+            if (l.text.includes('保母特休')) ptoUsed++;
             if (dStr.startsWith(prefix)) {
-              if (l.text.includes('家長請假')) parentCount++;
-              else if (l.text.includes('保姆請假')) nannyCount++;
-              else specialCount++;
-              items.push({ date: dStr.slice(5).replace('-', '/'), text: l.text });
+              if (l.text.includes('家長請假')) pCnt++; else if (l.text.includes('保母請假')) nCnt++; else sCnt++;
+              items.push({ date: dStr.slice(5).replace('-','/'), text: l.text });
             }
           }
         });
       });
-
-      const startDateStr = state.agreement.startDate;
-      if (!startDateStr) {
+      const sd = state.agreement.startDate;
+      if (!sd) {
         document.getElementById('ptoRemainingText').textContent = '未設定';
         document.getElementById('ptoTenureText').textContent = '請點上方合約設定到職日';
-        document.getElementById('ptoUsedText').textContent = `已休 ${totalPtoUsed} 天`;
+        document.getElementById('ptoUsedText').textContent = `已休 ${ptoUsed} 天`;
         document.getElementById('ptoFill').style.width = '0%';
       } else {
-        const start = new Date(startDateStr + 'T00:00:00');
-        const diffDays = Math.floor((today - start) / (1000 * 60 * 60 * 24));
-        const months = Math.max(0, Math.floor(diffDays / 30.4375));
-        let entitlement = 0;
-        if (diffDays >= 365) entitlement = 7;
-        else if (diffDays >= 182) entitlement = 3;
-        const remain = Math.max(0, entitlement - totalPtoUsed);
-        document.getElementById('ptoRemainingText').textContent = entitlement === 0 ? '未滿半年 (0 天)' : `剩餘 ${remain} / ${entitlement} 天`;
-        document.getElementById('ptoTenureText').textContent = `年資約 ${months} 個月`;
-        document.getElementById('ptoUsedText').textContent = `已休 ${totalPtoUsed} 天`;
-        const pct = entitlement > 0 ? Math.min(100, (remain / entitlement) * 100) : 0;
-        document.getElementById('ptoFill').style.width = `${pct}%`;
+        const diff = Math.floor((today - new Date(sd+'T00:00:00')) / 86400000);
+        const ent = diff >= 365 ? 7 : diff >= 182 ? 3 : 0;
+        const rem = Math.max(0, ent - ptoUsed);
+        document.getElementById('ptoRemainingText').textContent = ent === 0 ? '未滿半年 (0天)' : `剩餘 ${rem}/${ent} 天`;
+        document.getElementById('ptoTenureText').textContent = `年資約 ${Math.max(0, Math.floor(diff/30.4375))} 個月`;
+        document.getElementById('ptoUsedText').textContent = `已休 ${ptoUsed} 天`;
+        document.getElementById('ptoFill').style.width = `${ent > 0 ? Math.min(100, (rem/ent)*100) : 0}%`;
       }
-
-      document.getElementById('statParentLeave').textContent = parentCount;
-      document.getElementById('statNannyLeave').textContent = nannyCount;
-      document.getElementById('statSpecialLeave').textContent = specialCount;
-      const list = document.getElementById('leaveHistoryList');
-      if (items.length === 0) {
-        list.innerHTML = `<div class="empty-state">本月目前無請假或特休紀錄</div>`;
-      } else {
-        list.innerHTML = items.map(it => `
-          <div class="log-item is-leave">
-            <div class="log-left">
-              <span class="log-time">${it.date}</span>
-              <span class="log-icon">📅</span>
-              <span class="log-text">${it.text}</span>
-            </div>
-          </div>
-        `).join('');
-      }
+      document.getElementById('statParentLeave').textContent = pCnt;
+      document.getElementById('statNannyLeave').textContent = nCnt;
+      document.getElementById('statSpecialLeave').textContent = sCnt;
+      document.getElementById('leaveHistoryList').innerHTML = items.length ? items.map(it => `<div class="log-item is-leave"><div class="log-left"><span class="log-time">${it.date}</span><span>📅 ${it.text}</span></div></div>`).join('') : `<div class="empty-state">本月無請假紀錄</div>`;
     }
 
     function renderAgreement() {
-      const a = state.agreement;
-      const bonusPart = Math.max(0, Number(a.totalSalary) - Number(a.govBase));
+      const a = state.agreement, bonus = Math.max(0, Number(a.totalSalary) - Number(a.govBase));
       document.getElementById('compactContractSub').textContent = `$${Number(a.totalSalary).toLocaleString()}／預付 $${Number(a.prepaid).toLocaleString()}`;
       document.getElementById('displayTotalSalary').textContent = `$${Number(a.totalSalary).toLocaleString()}`;
       document.getElementById('displayPrepaid').textContent = `$${Number(a.prepaid).toLocaleString()}`;
       document.getElementById('displayGovBase').textContent = `$${Number(a.govBase).toLocaleString()}`;
-      document.getElementById('displayBonusPart').textContent = `$${bonusPart.toLocaleString()}`;
+      document.getElementById('displayBonusPart').textContent = `$${bonus.toLocaleString()}`;
       document.getElementById('inputTotalSalary').value = a.totalSalary;
       document.getElementById('inputPrepaid').value = a.prepaid;
       document.getElementById('inputGovBase').value = a.govBase;
-      document.getElementById('inputBonusPart').value = bonusPart;
+      document.getElementById('inputBonusPart').value = bonus;
       document.getElementById('inputStartDate').value = a.startDate || '';
     }
-
     function saveAgreement() {
       state.agreement.totalSalary = Number(document.getElementById('inputTotalSalary').value) || 0;
       state.agreement.prepaid = Number(document.getElementById('inputPrepaid').value) || 0;
       state.agreement.govBase = Number(document.getElementById('inputGovBase').value) || 0;
       state.agreement.startDate = document.getElementById('inputStartDate').value || '';
-      saveState();
-      renderAgreement();
-      renderLeaveSummary();
-      showToast('合約設定已更新');
+      saveState(); renderAgreement(); renderLeaveSummary(); showToast('合約設定已更新');
     }
 
     function exportBackup() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `nanny-app-backup-${selectedDateStr}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = `nanny-app-backup-${selectedDateStr}.json`; a.click(); URL.revokeObjectURL(url);
       showToast('已匯出備份檔');
     }
-
-    function importBackup(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (parsed && parsed.days && parsed.agreement) {
-            state = parsed;
-            saveState();
-            renderAll();
-            showToast('備份資料已成功還原');
-          } else {
-            showToast('檔案格式不正確');
-          }
-        } catch {
-          showToast('讀取備份檔失敗');
-        }
+    function importBackup(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try { const p = JSON.parse(ev.target.result); if (p && p.days && p.agreement) { state = p; saveState(); renderAll(); showToast('已還原備份'); } }
+        catch { showToast('檔案格式錯誤'); }
       };
-      reader.readAsText(file);
-      event.target.value = '';
+      r.readAsText(f); e.target.value = '';
     }
 
     function switchTab(tab) {
-      document.getElementById('tab-daily').classList.toggle('hidden', tab !== 'daily');
-      document.getElementById('tab-growth').classList.toggle('hidden', tab !== 'growth');
-      document.getElementById('tab-agree').classList.toggle('hidden', tab !== 'agree');
-      document.getElementById('nav-daily').classList.toggle('active', tab === 'daily');
-      document.getElementById('nav-growth').classList.toggle('active', tab === 'growth');
-      document.getElementById('nav-agree').classList.toggle('active', tab === 'agree');
-      if (tab === 'agree') renderLeaveSummary();
+      ['daily','analysis','growth','agree'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', tab !== t);
+        document.getElementById(`nav-${t}`).classList.toggle('active', tab === t);
+      });
+      if (tab === 'analysis') renderAnalysis();
       if (tab === 'growth') renderGrowth();
+      if (tab === 'agree') renderLeaveSummary();
     }
 
     renderAll();

@@ -159,19 +159,6 @@
     .bg-sym { background: var(--terracotta-soft); }
     .bg-leave { background: var(--slate-soft); }
 
-    /* Feeding Timer */
-    .timer-display {
-      text-align: center; background: var(--sub-bg); border: 1px solid var(--sub-line);
-      border-radius: 12px; padding: 10px; margin-bottom: 8px;
-    }
-    .timer-digits { font-size: 26px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
-    .timer-sides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
-    .side-btn {
-      border: 1px solid var(--line); background: var(--sub-bg); color: var(--muted);
-      border-radius: 8px; padding: 6px 4px; font-size: 11.5px; font-family: inherit; cursor: pointer;
-    }
-    .side-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
-    .timer-controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
 
     /* 24h Schedule Bar */
     .timeline-axis {
@@ -430,28 +417,6 @@
           <button class="quick-btn bg-leave" onclick="openModal('leave')"><span class="icon">📅</span><span class="label">請假/調休</span></button>
         </div>
       </div>
-
-      <!-- Feeding Timer (Compact) -->
-      <div class="card">
-        <div class="card-title">
-          <span>餵奶計時器</span>
-          <span class="badge-pill" id="timerSideBadge">左側親餵</span>
-        </div>
-        <div class="timer-display">
-          <div class="timer-digits" id="timerDigits">00:00</div>
-        </div>
-        <div class="timer-sides">
-          <button class="side-btn active" onclick="setTimerSide('左側親餵', this)">左側親餵</button>
-          <button class="side-btn" onclick="setTimerSide('右側親餵', this)">右側親餵</button>
-          <button class="side-btn" onclick="setTimerSide('瓶餵計時', this)">瓶餵計時</button>
-        </div>
-        <div class="timer-controls">
-          <button class="pill-btn" id="timerStartBtn" onclick="toggleTimer()">開始</button>
-          <button class="pill-btn secondary" onclick="resetTimer()">歸零</button>
-          <button class="pill-btn secondary" onclick="saveTimerToLog()">寫入紀錄</button>
-        </div>
-      </div>
-
       <!-- Mood -->
       <div class="card">
         <div class="card-title">今日狀態</div>
@@ -752,7 +717,6 @@
     let activeModalType = null;
     let selectedChip = '';
     let currentGrowthMetric = 'weight';
-    let timerSeconds = 0, timerInterval = null, timerSide = '左側親餵';
 
     function formatDate(y, m, d) { return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`; }
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
@@ -771,35 +735,6 @@
 
     function saveHandover() { state.handover = document.getElementById('handoverInput').value; saveState(); }
     function getDayData(dateStr) { if (!state.days[dateStr]) state.days[dateStr] = { logs: [], mood: '', highlight: '' }; return state.days[dateStr]; }
-
-    // Timer
-    function setTimerSide(side, btn) {
-      timerSide = side;
-      document.querySelectorAll('.side-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('timerSideBadge').textContent = side;
-    }
-    function updateTimerDisplay() {
-      document.getElementById('timerDigits').textContent = `${String(Math.floor(timerSeconds/60)).padStart(2,'0')}:${String(timerSeconds%60).padStart(2,'0')}`;
-    }
-    function toggleTimer() {
-      const btn = document.getElementById('timerStartBtn');
-      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.textContent = '繼續'; }
-      else { timerInterval = setInterval(() => { timerSeconds++; updateTimerDisplay(); }, 1000); btn.textContent = '暫停'; }
-    }
-    function resetTimer() {
-      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
-      timerSeconds = 0; updateTimerDisplay(); document.getElementById('timerStartBtn').textContent = '開始';
-    }
-    function saveTimerToLog() {
-      if (timerSeconds < 1) { showToast('請先開始計時'); return; }
-      const m = Math.floor(timerSeconds / 60), s = timerSeconds % 60;
-      const dur = m > 0 ? `${m}分${s}秒` : `${s}秒`;
-      const now = new Date();
-      const time = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-      getDayData(selectedDateStr).logs.unshift({ type: 'milk', icon: '🍼', time, text: `${timerSide}（${dur}）` });
-      saveState(); resetTimer(); renderDaily(); showToast('已寫入餵奶紀錄');
-    }
 
     function renderAll() {
       applyTheme();

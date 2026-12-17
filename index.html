@@ -43,7 +43,7 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 18px 20px 14px;
+      padding: 16px 20px 12px;
       position: sticky;
       top: 0;
       z-index: 10;
@@ -58,14 +58,14 @@
     }
 
     header h1 {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       color: var(--text);
     }
 
     header p {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -75,7 +75,7 @@
       color: var(--accent-dark);
       background: var(--accent-soft);
       border: 1px solid var(--border);
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-weight: 600;
     }
@@ -83,7 +83,7 @@
     .container {
       max-width: 600px;
       margin: 0 auto;
-      padding: 18px 16px;
+      padding: 16px;
     }
 
     .tab-panel {
@@ -100,85 +100,21 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero Summary Card */
-    .hero-card {
-      background: linear-gradient(135deg, #8C735B 0%, #A68D75 100%);
-      color: #FFFFFF;
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 24px rgba(140, 115, 91, 0.22);
-    }
-
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .hero-label {
-      font-size: 12px;
-      opacity: 0.88;
-      letter-spacing: 0.5px;
-    }
-
-    .hero-badge {
-      font-size: 11px;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-weight: 500;
-    }
-
-    .hero-amount {
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      margin-bottom: 14px;
-    }
-
-    .hero-amount span {
-      font-size: 14px;
-      font-weight: 400;
-      opacity: 0.88;
-      margin-left: 4px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .hero-sub-label {
-      font-size: 11px;
-      opacity: 0.85;
-    }
-
-    .hero-sub-val {
-      font-size: 16px;
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
     /* Regular Cards */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 16px;
       margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
 
     .card-title {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -190,7 +126,7 @@
       font-weight: 600;
       background: var(--accent-soft);
       color: var(--accent-dark);
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -200,8 +136,8 @@
       color: var(--accent-dark);
       background: var(--accent-soft);
       border-radius: 12px;
-      padding: 11px 14px;
-      margin-bottom: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
       line-height: 1.5;
     }
 
@@ -214,7 +150,7 @@
     .stat-box {
       background: var(--pill-bg);
       border-radius: 14px;
-      padding: 14px;
+      padding: 12px;
       text-align: center;
     }
 
@@ -224,9 +160,9 @@
     }
 
     .stat-value {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
-      margin-top: 4px;
+      margin-top: 2px;
       color: var(--text);
     }
 
@@ -237,16 +173,17 @@
       margin-left: 2px;
     }
 
-    .list-item {
+    /* Compact List Items for Contract / Info */
+    .compact-list .list-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 11px 0;
+      padding: 8px 0;
       border-bottom: 1px solid var(--border);
-      font-size: 14px;
+      font-size: 13px;
     }
 
-    .list-item:last-child {
+    .compact-list .list-item:last-child {
       border-bottom: none;
       padding-bottom: 0;
     }
@@ -264,25 +201,25 @@
     .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .tag {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
       background: var(--pill-bg);
       color: var(--text);
-      padding: 7px 14px;
+      padding: 5px 11px;
       border-radius: 999px;
     }
 
     .rule-item {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      padding: 10px 0;
+      gap: 10px;
+      padding: 7px 0;
       border-bottom: 1px solid var(--border);
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .rule-item:last-child {
@@ -291,18 +228,18 @@
     }
 
     .rule-num {
-      width: 24px;
-      height: 24px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: var(--accent-soft);
       color: var(--accent-dark);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     /* Quick Links Placeholder */
@@ -318,14 +255,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 2px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 10px;
+      padding: 12px 8px;
       text-decoration: none;
       color: var(--text);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       box-shadow: var(--shadow);
       cursor: pointer;
@@ -342,11 +279,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .cal-month-title {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text);
     }
@@ -355,8 +292,8 @@
       background: var(--accent-soft);
       color: var(--accent-dark);
       border: none;
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 10px;
       font-size: 16px;
       font-weight: 700;
@@ -384,7 +321,7 @@
 
     .cal-day {
       position: relative;
-      height: 40px;
+      height: 38px;
       border-radius: 10px;
       border: 1px solid transparent;
       background: transparent;
@@ -430,7 +367,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 12px;
+      margin-top: 10px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
       font-size: 12px;
@@ -460,7 +397,7 @@
       width: 100%;
       max-width: 100%;
       min-width: 0;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 12px;
       font-size: 14px;
@@ -490,12 +427,12 @@
 
     textarea {
       resize: vertical;
-      min-height: 76px;
+      min-height: 74px;
     }
 
     button.btn {
       width: 100%;
-      padding: 13px;
+      padding: 12px;
       background: var(--accent);
       color: #FFFFFF;
       border: none;
@@ -514,7 +451,7 @@
       background: var(--accent-soft);
       color: var(--accent-dark);
       border: none;
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 600;
@@ -549,7 +486,7 @@
     .log-entry {
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 12px;
       margin-top: 10px;
       background: #FCFBF9;
       font-size: 13px;
@@ -595,11 +532,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 12px;
       background: var(--pill-bg);
       margin-bottom: 8px;
-      font-size: 13px;
+      font-size: 12px;
     }
     .stage-row:last-child {
       margin-bottom: 0;
@@ -611,7 +548,7 @@
     .stage-date {
       font-size: 11px;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 1px;
     }
     .stage-days {
       font-weight: 700;
@@ -697,106 +634,24 @@
   <header>
     <div class="header-inner">
       <div>
-        <h1>小寶到府保母協作本</h1>
-        <p>2027/09/01 起算・合約條款・每日聯絡簿</p>
+        <h1>小寶育兒聯絡本</h1>
+        <p>每日紀錄・照片・特休與約定備忘</p>
       </div>
-      <div class="status-dot">準備中</div>
+      <div class="status-dot">雛形測試</div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Tab 1: 總覽 -->
-    <section id="tab-overview" class="tab-panel active">
-      <div class="hero-card">
-        <div class="hero-top">
-          <div class="hero-label">每月總費用（含三節與年終）</div>
-          <div class="hero-badge">已付訂金 $15,000</div>
-        </div>
-        <div class="hero-amount">$60,000<span>/ 月</span></div>
-        <div class="hero-grid">
-          <div>
-            <div class="hero-sub-label">政府補助申報（月薪）</div>
-            <div class="hero-sub-val">$45,000</div>
-          </div>
-          <div>
-            <div class="hero-sub-label">三節與年終分攤</div>
-            <div class="hero-sub-val">$15,000</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>薪資與到職明細</span>
-          <span class="badge">2027/09/01 起算</span>
-        </div>
-        <div class="list-item">
-          <span class="label">預計上工日期</span>
-          <span class="value">2027 / 09 / 01</span>
-        </div>
-        <div class="list-item">
-          <span class="label">目前可用特休</span>
-          <span class="value">0 天</span>
-        </div>
-        <div class="list-item">
-          <span class="label">首月尾款參考（扣預付訂金）</span>
-          <span class="value">$45,000</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>服務項目包含</span>
-          <span class="badge">到府照顧</span>
-        </div>
-        <div class="tags">
-          <span class="tag">餐費</span>
-          <span class="tag">洗小寶衣服</span>
-          <span class="tag">未來副食品</span>
-          <span class="tag">幫小寶洗澡</span>
-          <span class="tag">每日聯絡簿</span>
-          <span class="tag">大月齡活動安排</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>雙方約定守則</span>
-          <span class="badge">5 項共識</span>
-        </div>
-        <div class="rule-item">
-          <div class="rule-num">1</div>
-          <div>到府後會更換衣服</div>
-        </div>
-        <div class="rule-item">
-          <div class="rule-num">2</div>
-          <div>家中可安裝監視器</div>
-        </div>
-        <div class="rule-item">
-          <div class="rule-num">3</div>
-          <div>不會給小孩看 3C 產品</div>
-        </div>
-        <div class="rule-item">
-          <div class="rule-num">4</div>
-          <div>特休制度：自 2027/09/01 起算，滿半年 3 天、滿一年 7 天（分段結算，未休完不自動累加）</div>
-        </div>
-        <div class="rule-item">
-          <div class="rule-num">5</div>
-          <div>具備良民證；除泌乳師與月嫂外之相關證照皆有</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tab 2: 每日聯絡簿 -->
-    <section id="tab-log" class="tab-panel">
+    <!-- Tab 1: 聯絡簿（預設首頁，日常使用為主） -->
+    <section id="tab-log" class="tab-panel active">
       <div class="quick-links no-print">
-        <a class="quick-btn" href="javascript:void(0)" onclick="alert('之後建好 Google 表單後，把連結給我就會幫你接上這顆按鈕！')">
-          <div>📝 保母填寫表單</div>
-          <span>待綁定 Google 表單</span>
+        <a class="quick-btn" href="javascript:void(0)" onclick="alert('之後接好雲端或 Google 表單後，點這裡就能直接填寫！')">
+          <div>📝 保母填寫入口</div>
+          <span>待綁定雲端同步</span>
         </a>
-        <a class="quick-btn" href="javascript:void(0)" onclick="alert('之後建好 Google 試算表後，把連結給我就會幫你接上這顆按鈕！')">
+        <a class="quick-btn" href="javascript:void(0)" onclick="alert('之後接好雲端後，你跟先生點這裡就能同步查看！')">
           <div>👨‍👩‍👧 爸媽雲端紀錄</div>
-          <span>待綁定私人試算表</span>
+          <span>待綁定雲端同步</span>
         </a>
       </div>
 
@@ -804,7 +659,7 @@
       <div class="card no-print">
         <div class="card-title">
           <span>點選日期查看紀錄</span>
-          <span class="badge">有小圓點＝有紀錄</span>
+          <span class="badge">圓點＝有紀錄</span>
         </div>
         <div class="cal-header">
           <button type="button" class="cal-nav-btn" id="calPrev" aria-label="上個月">‹</button>
@@ -816,10 +671,10 @@
         </div>
         <div class="cal-days" id="calDays"></div>
         <div class="cal-footer">
-          <div id="calSelectedText">已選日期：--</div>
+          <div id="calSelectedText">目前顯示：全部日期</div>
           <div class="cal-actions">
-            <button type="button" class="btn-outline" id="calTodayBtn">回到今天</button>
-            <button type="button" class="btn-secondary" id="calShowAllBtn">顯示全部</button>
+            <button type="button" class="btn-outline" id="calTodayBtn">今天</button>
+            <button type="button" class="btn-secondary" id="calShowAllBtn">全部</button>
           </div>
         </div>
       </div>
@@ -827,7 +682,7 @@
       <div class="card no-print">
         <div class="card-title">
           <span>新增當日紀錄</span>
-          <span class="badge">僅存本機不公開</span>
+          <span class="badge">僅存本機測試</span>
         </div>
         <form id="logForm">
           <div class="grid-2">
@@ -872,7 +727,7 @@
       </div>
     </section>
 
-    <!-- Tab 3: 特休假 -->
+    <!-- Tab 2: 特休假 -->
     <section id="tab-leave" class="tab-panel">
       <div class="card">
         <div class="card-title">
@@ -883,7 +738,7 @@
           預計 2027/09/01 起算特休，目前可休天數為 0 天。
         </div>
 
-        <div class="grid-2" style="margin-bottom: 14px;">
+        <div class="grid-2" style="margin-bottom: 12px;">
           <div class="stat-box">
             <div class="stat-label">本階段已休</div>
             <div class="stat-value"><span id="usedLeaveDays">0</span><span class="stat-unit">天</span></div>
@@ -895,7 +750,7 @@
         </div>
 
         <div class="form-group">
-          <label for="leaveTier">目前檢視階段（分段獨立計算，不累加）</label>
+          <label for="leaveTier">檢視階段（分段獨立計算，不自動累加）</label>
           <select id="leaveTier">
             <option value="0" selected>尚未開始 / 未滿半年（0 天）</option>
             <option value="3">滿半年（2028/03/01～08/31・3 天）</option>
@@ -903,7 +758,7 @@
           </select>
         </div>
 
-        <form id="leaveForm" style="margin-top: 12px;">
+        <form id="leaveForm" style="margin-top: 10px;">
           <div class="grid-2">
             <div class="form-group">
               <label for="leaveDate">請假日期</label>
@@ -920,12 +775,12 @@
           </div>
           <button type="submit" class="btn">登記請假</button>
         </form>
-        <div id="leaveList" style="margin-top: 12px;"></div>
+        <div id="leaveList" class="compact-list" style="margin-top: 10px;"></div>
       </div>
 
       <div class="card">
         <div class="card-title">
-          <span>特休分段規則明細</span>
+          <span>特休分段明細</span>
           <span class="badge">不自動累加</span>
         </div>
         <div class="stage-row">
@@ -949,25 +804,94 @@
           </div>
           <div class="stage-days">7 天</div>
         </div>
-        <div style="font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.5;">
-          說明：每階段未休完的天數到期時各自結算（折現或作廢，依雙方合約為準），<strong>不會</strong>自動併入下一階段變 10 天。
+      </div>
+    </section>
+
+    <!-- Tab 3: 約定備忘（縮小精簡版，不佔版面） -->
+    <section id="tab-info" class="tab-panel">
+      <div class="card compact-list">
+        <div class="card-title">
+          <span>薪資與到職備忘</span>
+          <span class="badge">2027/09/01 起</span>
+        </div>
+        <div class="list-item">
+          <span class="label">每月總費用（含三節年終）</span>
+          <span class="value">$60,000</span>
+        </div>
+        <div class="list-item">
+          <span class="label">政府補助申報（月薪）</span>
+          <span class="value">$45,000</span>
+        </div>
+        <div class="list-item">
+          <span class="label">三節與年終分攤</span>
+          <span class="value">$15,000</span>
+        </div>
+        <div class="list-item">
+          <span class="label">已預付訂金</span>
+          <span class="value">$15,000</span>
+        </div>
+        <div class="list-item">
+          <span class="label">首月尾款參考（扣訂金）</span>
+          <span class="value">$45,000</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>服務項目</span>
+          <span class="badge">到府照顧</span>
+        </div>
+        <div class="tags">
+          <span class="tag">餐費</span>
+          <span class="tag">洗小寶衣服</span>
+          <span class="tag">未來副食品</span>
+          <span class="tag">幫小寶洗澡</span>
+          <span class="tag">每日聯絡簿</span>
+          <span class="tag">大月齡活動安排</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>雙方約定守則</span>
+          <span class="badge">5 項</span>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">1</div>
+          <div>到府後會更換衣服</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">2</div>
+          <div>家中可安裝監視器</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">3</div>
+          <div>不會給小孩看 3C 產品</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">4</div>
+          <div>特休：2027/09/01 起算，滿半年 3 天、滿一年 7 天（分段結算不自動累加）</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">5</div>
+          <div>有良民證；除泌乳師與月嫂外之相關證照皆有</div>
         </div>
       </div>
     </section>
   </main>
 
   <nav>
-    <button class="active" data-tab="tab-overview">
-      <span class="nav-icon">🏠</span>
-      <span>總覽</span>
-    </button>
-    <button data-tab="tab-log">
+    <button class="active" data-tab="tab-log">
       <span class="nav-icon">📖</span>
       <span>聯絡簿</span>
     </button>
     <button data-tab="tab-leave">
       <span class="nav-icon">🗓️</span>
       <span>特休假</span>
+    </button>
+    <button data-tab="tab-info">
+      <span class="nav-icon">📄</span>
+      <span>約定</span>
     </button>
   </nav>
 
@@ -1001,7 +925,7 @@
     let logs = JSON.parse(localStorage.getItem('nanny_logs') || '[]');
     let calYear = nowDateObj.getFullYear();
     let calMonth = nowDateObj.getMonth();
-    let selectedDate = null; // null means show all logs
+    let selectedDate = null;
 
     function renderCalendar() {
       const calTitle = document.getElementById('calTitle');
